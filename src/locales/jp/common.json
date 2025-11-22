@@ -1,0 +1,384 @@
+{
+  "menu": {
+    "sale": "セール",
+    "support": "サポート",
+    "teamJapan": "日本チーム",
+    "warehouse": "倉庫",
+    "accounting": "会計",
+    "collection": "集金",
+    "assistant": "アシスタント"
+  },
+  "profile": {
+    "account": "アカウント",
+    "language": "言語",
+    "logout": "ログアウト",
+    "languageOptions": {
+      "vi": "ベトナム語",
+      "en": "英語",
+      "jp": "日本語"
+    }
+  },
+  "supportSale": {
+    "summary": {
+      "heading": "未処理の販売注文 ({{count}})",
+      "alert": "{{count}} 件の注文が処理待ちです",
+      "loading": "注文データを読み込み中..."
+    },
+    "actions": {
+      "refresh": "更新",
+      "loading": "読み込み中...",
+      "retry": "再試行",
+      "expand": "詳細を見る",
+      "collapse": "折りたたむ",
+      "edit": "編集",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "uploadBill": "請求書をアップロード",
+      "uploadZairyu": "在留カードをアップロード",
+      "uploadBillCts": "CTS VN 請求書をアップロード",
+      "removeFile": "ファイルを削除"
+    },
+    "common": {
+      "relatedOrders": "関連する注文",
+      "title": "共通情報",
+      "billTitle": "請求書 (最大5件)",
+      "billHelper": "最大5ファイルまで添付できます",
+      "noFiles": "添付ファイルはありません",
+      "placeholder": "データなし",
+      "noDrafts": "処理が必要な注文はありません",
+      "selectDraft": "共通情報を見るにはドラフトグループを選択してください。",
+      "selectOrder": "詳細を見るには注文コードを選択してください。"
+    },
+    "detail": {
+      "title": "注文詳細",
+      "code": "注文コード",
+      "loading": "注文詳細を読み込み中..."
+    },
+    "fields": {
+      "address": "住所",
+      "phoneNumber": "電話番号",
+      "receiveDate": "受取日",
+      "deliveryTime": "受取時間",
+      "initial": "INITIAL",
+      "customerContactInformation": "顧客連絡先",
+      "pageOrWhatsApp": "Page / WhatsApp",
+      "ctsVn": "CTS VN",
+      "sale": "営業担当 *",
+      "affiliateNumber": "アフィリエイト番号",
+      "cost": "原価",
+      "startCollectFee": "集金開始日",
+      "registrationType": "登録種類",
+      "registrationTypeOther": "その他の登録種類",
+      "productType": "商品タイプ *",
+      "customerName": "顧客名 *",
+      "postalCode": "郵便番号 (MBD) *",
+      "productPackage": "プラン *",
+      "simDcmPlan": "SIM DCM データプラン *",
+      "callOption": "Call Option / 通話オプション / かけ放題",
+      "activeDate": "開通希望日 *",
+      "simExpiryDate": "SIM 有効期限 *",
+      "simExpiryDescription": "例: 2025年7月購入 > 7/25に8月分を支払う場合は 07/2025 を選択",
+      "deliveryMethod": "発送方法 *",
+      "codPayment": "代引き金額",
+      "zairyu": "本人確認書類（音声SIM）",
+      "zairyuHelper": "最大5ファイルまで添付できます",
+      "note": "備考",
+      "expiredSimPhone": "期限切れSIMの電話番号",
+      "totalStartPayment": "初期入金合計",
+      "monthlyFee": "月額料金",
+      "hasInitial": "INITIAL",
+      "debtAmount": "未払い金額",
+      "billCtsTitle": "CTS VN 請求書 (最大5件)",
+      "billCtsHelper": "最大5ファイルまで添付できます",
+      "smartpitCode": "Smartpitコード",
+      "dealingChannel": "獲得チャネル",
+      "my050": "My 050 / 充当",
+      "my050Other": "その他の My 050",
+      "returnOldProduct": "旧品返却",
+      "returnOldProductOther": "その他の返却品",
+      "promotionCode": "プロモーションコード *",
+      "promotionCodeOther": "その他のプロモーションコード"
+    },
+    "options": {
+      "selectPlaceholder": "選択",
+      "empty": "データ未設定",
+      "initial": {
+        "have": "初期費あり",
+        "none": "初期費なし"
+      },
+      "registrationType": {
+        "new": "新規登録",
+        "renew": "更新",
+        "replaceExpiredSim": "期限切れSIM交換",
+        "changePlan": "プラン変更",
+        "replaceFaultySim": "不良SIM交換",
+        "mnp3300": "MNP 3300円",
+        "restoreNumber": "番号復旧",
+        "other": "その他"
+      },
+      "productType": {
+        "monthly": "月額",
+        "outright": "買い切り",
+        "esim": "eSIM"
+      },
+      "my050": {
+        "topup": "あり - チャージ1100",
+        "other": "その他"
+      },
+      "returnProduct": {
+        "sim": "SIM",
+        "wifi": "WiFi",
+        "other": "その他"
+      },
+      "promotionCode": {
+        "ctsF789": "CTS 6Y-F789",
+        "ctsF8910": "CTS 6Y-F8910",
+        "ctsF1011": "CTS 6Y-F1011",
+        "none": "なし",
+        "other": "その他"
+      },
+      "dealingChannel": {
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp",
+        "phone": "電話",
+        "tiktok": "TikTok",
+        "direct": "直接来店"
+      }
+    },
+    "messages": {
+      "detailLoaded": "注文詳細を読み込みました。",
+      "commonSaved": "共通情報を保存しました。",
+      "orderSaved": "注文情報を保存しました。"
+    },
+    "errors": {
+      "fetchOrders": "注文一覧を読み込めませんでした。再度お試しください。",
+      "salesFetch": "担当者一覧を読み込めませんでした。再度お試しください。",
+      "loadDetail": "注文詳細を読み込めませんでした。再度お試しください。"
+    }
+  },
+  "sim": {
+    "returning": {
+      "title": "SIM返却",
+      "formTitle": "お客様SIM返却情報",
+      "listTitle": "送信済みリクエスト一覧",
+      "fields": {
+        "orderCode": "注文コード",
+        "orderCodePlaceholder": "例: CTS0001",
+        "customerName": "お客様名",
+        "customerNamePlaceholder": "SIM返却者名",
+        "customerPhoneNumber": "電話番号",
+        "customerPhoneNumberPlaceholder": "例: 0901234567",
+        "customerPhoneNumberHelper": "処理のため電話番号を入力してください",
+        "reason": "返却理由",
+        "reasonPlaceholder": "理由を選択",
+        "notice": "備考",
+        "noticePlaceholder": "サポートチームへの追加情報..."
+      },
+      "reasons": {
+        "notUse": "使用終了",
+        "faulty": "SIM不良",
+        "changePlan": "プラン変更",
+        "customerRequest": "お客様依頼"
+      },
+      "buttons": {
+        "submit": "📤 SIM返却を報告"
+      },
+      "summary": {
+        "pendingCount": "📋 確認待ちリクエスト数: {{count}}",
+        "totalCount": "総リクエスト数: {{count}}"
+      },
+      "messages": {
+        "noRequests": "リクエストはありません",
+        "demoData": "デモデータ - 後でAPIに置き換えます"
+      },
+      "validation": {
+        "orderCodeRequired": "注文コードを入力してください",
+        "customerNameRequired": "お客様名を入力してください",
+        "customerPhoneNumberRequired": "電話番号を入力してください"
+      }
+    },
+    "processing": {
+      "title": "SIM処理",
+      "formTitle": "SIM処理リクエスト送信",
+      "listTitle": "送信済みリクエスト一覧",
+      "fields": {
+        "simQuery": "SIM / ICCID / IMEI",
+        "simQueryPlaceholder": "電話番号、ICCID、またはIMEIを入力",
+        "action": "アクション選択",
+        "actionHelper": "処理するアクションを1つ選択してください",
+        "customerName": "お客様名",
+        "customerPhoneNumber": "電話番号",
+        "notice": "備考",
+        "noticePlaceholder": "処理リクエストに関する追加メモ..."
+      },
+      "actions": {
+        "cut": "SIMカット",
+        "unlock": "SIMロック解除",
+        "reissue": "SIM再発行",
+        "cancel": "SIMキャンセル"
+      },
+      "buttons": {
+        "search": "SIM検索",
+        "submit": "🚀 リクエスト送信"
+      },
+      "summary": {
+        "pendingCount": "📄 処理待ちリクエスト数: {{count}}"
+      },
+      "messages": {
+        "noRequests": "リクエストはありません",
+        "demoData": "デモデータ - 後でAPIに置き換えます",
+        "loadError": "保留中のデータを読み込めませんでした。"
+      }
+    },
+    "table": {
+      "headers": {
+        "orderCode": "注文コード",
+        "customerName": "お客様",
+        "phoneNumber": "電話番号",
+        "reason": "理由",
+        "notice": "備考",
+        "simIccid": "SIM / ICCID",
+        "action": "アクション",
+        "actions": "操作"
+      },
+      "actions": {
+        "approve": "承認",
+        "reject": "却下",
+        "refresh": "更新"
+      },
+      "empty": "---"
+    }
+  },
+  "assistant": {
+    "title": "アシスタント - 注文検索",
+    "search": {
+      "placeholder": "照会したい注文コードを入力してください。",
+      "button": "検索",
+      "loading": "検索中...",
+      "success": "注文の照会に成功しました。",
+      "error": "注文を照会できません。もう一度お試しください。",
+      "validation": "注文コードを入力してください。"
+    },
+    "fields": {
+      "workflowStep": "処理ステータス",
+      "trackingNumber": "追跡番号"
+    },
+    "orderSummary": {
+      "title": "注文情報",
+      "customer": "顧客",
+      "status": "ステータス",
+      "package": "プラン",
+      "promotion": "プロモーション",
+      "simPhone": "SIM電話番号",
+      "tracking": "追跡番号",
+      "updatedAt": "最終更新"
+    },
+    "timeline": {
+      "title": "変更履歴",
+      "empty": "履歴がまだありません。",
+      "initLabel": "初期化",
+      "creator": "作成者: {{name}}",
+      "actor": "編集者: {{name}}",
+      "timestamp": "タイムスタンプ: {{value}}",
+      "fieldCreated": "[{{field}}] を値 [{{value}}] で初期化しました",
+      "fieldUpdated": "[{{field}}] を [{{from}}] から [{{to}}] に更新しました",
+      "createdAction": "初期化",
+      "withValue": "を次の値に設定",
+      "updatedAction": "更新",
+      "from": "から",
+      "to": "へ",
+      "emptyValue": "---",
+      "unknownActor": "不明",
+      "unknownTime": "不明な時間"
+    }
+  },
+  "warehouse": {
+    "tabs": {
+      "simInput": "SIM入庫",
+      "simStatus": "SIM状態確認",
+      "simReturn": "返却SIM"
+    },
+    "simInput": {
+      "title": "SIM在庫入力",
+      "manualInput": "手動入力",
+      "excelInput": "Excel/CSVから取り込み",
+      "buttons": {
+        "addSim": "SIMを追加",
+        "addSimList": "SIMリストを追加"
+      },
+      "fields": {
+        "importDate": "入荷日",
+        "vendor": "仕入先",
+        "networkVendor": "通信会社",
+        "productType": "商品種類",
+        "option": "オプション",
+        "phoneNumber": "電話番号",
+        "iccid": "ICCID",
+        "imei": "IMEI",
+        "activeDate": "開通日",
+        "contractTerm": "契約期限",
+        "monthlyPrice": "月額料金",
+        "saihakkoFee": "再発行手数料",
+        "cancelFee": "解約金",
+        "contractCancelationTerm": "解約予告期限",
+        "smartpitCode": "Smartpitコード",
+        "notice": "備考"
+      },
+      "excel": {
+        "downloadTemplate": "テンプレートをダウンロード",
+        "uploadZone": "Excel/CSVファイルを選択",
+        "supportedFormats": "対応形式: .xlsx, .xls, .csv",
+        "formatDescription": "CSVフォーマット: 入荷日, 仕入先, 通信会社, 商品種類, オプション, 電話番号, ICCID, IMEI, 開通日, 契約期限, 月額料金, 再発行手数料, 解約金, 解約予告期限, 備考",
+        "validationSuccess": "ファイルは有効です！データを表示しています...",
+        "validationError": "エラー: {{error}}",
+        "headers": {
+          "importDate": "入荷日",
+          "vendor": "仕入先",
+          "networkVendor": "通信会社",
+          "productType": "商品種類",
+          "option": "オプション",
+          "phoneNumber": "電話番号",
+          "iccid": "ICCID",
+          "imei": "IMEI",
+          "activeDate": "開通日",
+          "contractTerm": "契約期限",
+          "monthlyPrice": "月額料金",
+          "saihakkoFee": "再発行手数料",
+          "cancelFee": "解約金",
+          "contractCancelationTerm": "解約予告期限",
+          "smartpitCode": "Smartpitコード",
+          "notice": "備考"
+        }
+      },
+      "todayInputed": {
+        "title": "本日入庫されたSIM"
+      }
+    },
+    "simStatus": {
+      "stats": {
+        "total": "合計",
+        "inStock": "在庫",
+        "notActivated": "未開通",
+        "active": "稼働中",
+        "reissue": "再発行",
+        "cancelled": "解約済",
+        "unlocked": "ロック解除",
+        "cut": "カット済",
+        "returned": "返却済"
+      },
+      "tabs": {
+        "all": "全て",
+        "inStock": "在庫",
+        "notActivated": "未開通",
+        "active": "稼働中",
+        "reissue": "再発行",
+        "cancelled": "解約済",
+        "unlocked": "ロック解除",
+        "cut": "カット済",
+        "returned": "返却済"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.sale-component {
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+.sale-child-content::-webkit-scrollbar {
+  display: none;
+}
+
+.sale-child-content {
+  max-height: calc(100vh - 180px);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overflow-y: scroll;
+}

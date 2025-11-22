@@ -1,0 +1,384 @@
+{
+  "menu": {
+    "sale": "Sales",
+    "support": "Support",
+    "teamJapan": "Japan Team",
+    "warehouse": "Warehouse",
+    "accounting": "Accounting",
+    "collection": "Collection",
+    "assistant": "Assistant"
+  },
+  "profile": {
+    "account": "Account",
+    "language": "Language",
+    "logout": "Logout",
+    "languageOptions": {
+      "vi": "Vietnamese",
+      "en": "English",
+      "jp": "Japanese"
+    }
+  },
+  "supportSale": {
+    "summary": {
+      "heading": "Pending sale orders ({{count}})",
+      "alert": "{{count}} orders waiting for processing",
+      "loading": "Loading order data..."
+    },
+    "actions": {
+      "refresh": "Refresh",
+      "loading": "Loading...",
+      "retry": "Retry",
+      "expand": "View details",
+      "collapse": "Collapse",
+      "edit": "Edit",
+      "cancel": "Cancel",
+      "save": "Save",
+      "uploadBill": "Upload bill",
+      "uploadZairyu": "Upload Zairyu",
+      "uploadBillCts": "Upload CTS VN bill",
+      "removeFile": "Remove file"
+    },
+    "common": {
+      "relatedOrders": "Related orders",
+      "title": "Shared information",
+      "billTitle": "Bills (max 5)",
+      "billHelper": "Attach up to 5 files",
+      "noFiles": "No attachments",
+      "placeholder": "No data",
+      "noDrafts": "No orders require processing",
+      "selectDraft": "Select a draft group to view shared information.",
+      "selectOrder": "Select an order code to view details."
+    },
+    "detail": {
+      "title": "Order detail",
+      "code": "Order code",
+      "loading": "Loading order detail..."
+    },
+    "fields": {
+      "address": "Address",
+      "phoneNumber": "Phone number",
+      "receiveDate": "Receive date",
+      "deliveryTime": "Delivery time",
+      "initial": "INITIAL",
+      "customerContactInformation": "Customer contact information",
+      "pageOrWhatsApp": "Page or WhatsApp",
+      "ctsVn": "CTS VN",
+      "sale": "Sale owner *",
+      "affiliateNumber": "Affiliate number",
+      "cost": "Cost price",
+      "startCollectFee": "Start collect fee date",
+      "registrationType": "Registration type",
+      "registrationTypeOther": "Other registration type",
+      "productType": "Product type *",
+      "customerName": "Customer name *",
+      "postalCode": "Postal code (MBD) *",
+      "productPackage": "Package *",
+      "simDcmPlan": "SIM DCM data plan *",
+      "callOption": "Call Option / Package option / かけ放題",
+      "activeDate": "Active date *",
+      "simExpiryDate": "SIM expiry *",
+      "simExpiryDescription": "If the SIM is purchased in 07/2025 > pay on 25/7 for August, choose 07/2025",
+      "deliveryMethod": "Delivery method *",
+      "codPayment": "COD payment",
+      "zairyu": "Zairyu cards (max 5 files)",
+      "zairyuHelper": "Attach up to 5 files",
+      "note": "Note",
+      "expiredSimPhone": "Expired SIM phone number",
+      "totalStartPayment": "Initial payment total",
+      "monthlyFee": "Monthly fee",
+      "hasInitial": "INITIAL",
+      "debtAmount": "Outstanding amount",
+      "billCtsTitle": "CTS VN bills (max 5 files)",
+      "billCtsHelper": "Attach up to 5 files",
+      "smartpitCode": "Smartpit code",
+      "dealingChannel": "Dealing channel",
+      "my050": "My 050 / Top-up",
+      "my050Other": "Other My 050 detail",
+      "returnOldProduct": "Return old product",
+      "returnOldProductOther": "Other product",
+      "promotionCode": "Promotion code *",
+      "promotionCodeOther": "Other promotion code"
+    },
+    "options": {
+      "selectPlaceholder": "Select",
+      "empty": "No data",
+      "initial": {
+        "have": "Have INITIAL",
+        "none": "No INITIAL"
+      },
+      "registrationType": {
+        "new": "New registration",
+        "renew": "Renewal",
+        "replaceExpiredSim": "Replace expired SIM",
+        "changePlan": "Change plan",
+        "replaceFaultySim": "Replace faulty SIM",
+        "mnp3300": "MNP 3300¥",
+        "restoreNumber": "Restore number",
+        "other": "Other"
+      },
+      "productType": {
+        "monthly": "Monthly",
+        "outright": "Outright",
+        "esim": "eSIM"
+      },
+      "my050": {
+        "topup": "Yes - Top up 1100",
+        "other": "Other"
+      },
+      "returnProduct": {
+        "sim": "SIM",
+        "wifi": "WiFi",
+        "other": "Other"
+      },
+      "promotionCode": {
+        "ctsF789": "CTS 6Y-F789",
+        "ctsF8910": "CTS 6Y-F8910",
+        "ctsF1011": "CTS 6Y-F1011",
+        "none": "None",
+        "other": "Other"
+      },
+      "dealingChannel": {
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp",
+        "phone": "Phone number",
+        "tiktok": "Tiktok",
+        "direct": "Direct contact"
+      }
+    },
+    "messages": {
+      "detailLoaded": "Order detail loaded successfully.",
+      "commonSaved": "Shared information saved.",
+      "orderSaved": "Order information saved."
+    },
+    "errors": {
+      "fetchOrders": "Unable to load orders. Please try again.",
+      "salesFetch": "Unable to load sales list. Please try again.",
+      "loadDetail": "Unable to load order detail. Please try again."
+    }
+  },
+  "sim": {
+    "returning": {
+      "title": "SIM Return",
+      "formTitle": "Customer SIM Return Information",
+      "listTitle": "Submitted Requests List",
+      "fields": {
+        "orderCode": "Order Code",
+        "orderCodePlaceholder": "Ex: CTS0001",
+        "customerName": "Customer Name",
+        "customerNamePlaceholder": "Name of person returning SIM",
+        "customerPhoneNumber": "Phone Number",
+        "customerPhoneNumberPlaceholder": "Example: 0901234567",
+        "customerPhoneNumberHelper": "Enter phone number for request processing",
+        "reason": "Reason for Return",
+        "reasonPlaceholder": "Select reason",
+        "notice": "Note",
+        "noticePlaceholder": "Additional information for Support team..."
+      },
+      "reasons": {
+        "notUse": "No longer using",
+        "faulty": "Faulty SIM",
+        "changePlan": "Change plan",
+        "customerRequest": "Customer request"
+      },
+      "buttons": {
+        "submit": "📤 Report SIM Return"
+      },
+      "summary": {
+        "pendingCount": "📋 Requests pending confirmation: {{count}}",
+        "totalCount": "Total requests: {{count}}"
+      },
+      "messages": {
+        "noRequests": "No requests yet",
+        "demoData": "Demo data - API will be added later"
+      },
+      "validation": {
+        "orderCodeRequired": "Please enter order code",
+        "customerNameRequired": "Please enter customer name",
+        "customerPhoneNumberRequired": "Please enter customer phone number"
+      }
+    },
+    "processing": {
+      "title": "SIM Processing",
+      "formTitle": "Submit SIM Processing Request",
+      "listTitle": "Submitted Requests List",
+      "fields": {
+        "simQuery": "SIM / ICCID / IMEI",
+        "simQueryPlaceholder": "Enter phone number, ICCID or IMEI",
+        "action": "Select Action",
+        "actionHelper": "Please select 1 action to process",
+        "customerName": "Customer Name",
+        "customerPhoneNumber": "Phone Number",
+        "notice": "Note",
+        "noticePlaceholder": "Additional notes about the processing request..."
+      },
+      "actions": {
+        "cut": "Cut SIM",
+        "unlock": "Unlock SIM",
+        "reissue": "Reissue SIM",
+        "cancel": "Cancel SIM"
+      },
+      "buttons": {
+        "search": "Find SIM",
+        "submit": "🚀 Submit Request"
+      },
+      "summary": {
+        "pendingCount": "📄 Requests pending processing: {{count}}"
+      },
+      "messages": {
+        "noRequests": "No requests yet",
+        "demoData": "Demo data - will be replaced with API later",
+        "loadError": "Unable to load pending data."
+      }
+    },
+    "table": {
+      "headers": {
+        "orderCode": "Order Code",
+        "customerName": "Customer",
+        "phoneNumber": "Phone Number",
+        "reason": "Reason",
+        "notice": "Note",
+        "simIccid": "SIM / ICCID",
+        "action": "Action",
+        "actions": "Actions"
+      },
+      "actions": {
+        "approve": "Approve",
+        "reject": "Reject",
+        "refresh": "Refresh"
+      },
+      "empty": "---"
+    }
+  },
+  "assistant": {
+    "title": "Assistant - Order lookup",
+    "search": {
+      "placeholder": "Enter the order code to look up.",
+      "button": "Lookup",
+      "loading": "Looking up...",
+      "success": "Order lookup completed.",
+      "error": "Unable to lookup the order. Please try again.",
+      "validation": "Please enter an order code."
+    },
+    "fields": {
+      "workflowStep": "Workflow status",
+      "trackingNumber": "Tracking number"
+    },
+    "orderSummary": {
+      "title": "Order details",
+      "customer": "Customer",
+      "status": "Status",
+      "package": "Package",
+      "promotion": "Promotion",
+      "simPhone": "SIM phone",
+      "tracking": "Tracking number",
+      "updatedAt": "Last updated"
+    },
+    "timeline": {
+      "title": "Change history",
+      "empty": "No history records yet.",
+      "initLabel": "Initialization",
+      "creator": "Created by: {{name}}",
+      "actor": "Edited by: {{name}}",
+      "timestamp": "Timestamp: {{value}}",
+      "fieldCreated": "Initialized [{{field}}] with value [{{value}}]",
+      "fieldUpdated": "Updated [{{field}}] from [{{from}}] to [{{to}}]",
+      "createdAction": "Initialized",
+      "withValue": "with value",
+      "updatedAction": "Updated",
+      "from": "from",
+      "to": "to",
+      "emptyValue": "---",
+      "unknownActor": "Unknown",
+      "unknownTime": "Unknown time"
+    }
+  },
+  "warehouse": {
+    "tabs": {
+      "simInput": "SIM Input",
+      "simStatus": "Check SIM Status",
+      "simReturn": "Returned SIM"
+    },
+    "simInput": {
+      "title": "SIM Inventory Input",
+      "manualInput": "Manual Input",
+      "excelInput": "Import from Excel/CSV",
+      "buttons": {
+        "addSim": "Add SIM",
+        "addSimList": "Add SIM List"
+      },
+      "fields": {
+        "importDate": "Import Date",
+        "vendor": "Vendor",
+        "networkVendor": "Network Vendor",
+        "productType": "Product Type",
+        "option": "Option",
+        "phoneNumber": "Phone Number",
+        "iccid": "ICCID",
+        "imei": "IMEI",
+        "activeDate": "Active Date",
+        "contractTerm": "Contract Term",
+        "monthlyPrice": "Monthly Price",
+        "saihakkoFee": "SAIHAKKO Fee",
+        "cancelFee": "Cancel Fee",
+        "contractCancelationTerm": "Contract Cancelation Term",
+        "smartpitCode": "Smartpit Code",
+        "notice": "Notice"
+      },
+      "excel": {
+        "downloadTemplate": "Download template",
+        "uploadZone": "Choose Excel/CSV file",
+        "supportedFormats": "Supported: .xlsx, .xls, .csv",
+        "formatDescription": "CSV Format: Import Date, Vendor, Network Vendor, Product Type, Option, Phone Number, ICCID, IMEI, Active Date, Contract Term, Monthly Price, SAIHAKKO Fee, Cancel Fee, Contract Cancelation Term, Notice",
+        "validationSuccess": "File is valid! Displaying data...",
+        "validationError": "Error: {{error}}",
+        "headers": {
+          "importDate": "Import Date",
+          "vendor": "Vendor",
+          "networkVendor": "Network Vendor",
+          "productType": "Product Type",
+          "option": "Option",
+          "phoneNumber": "Phone Number",
+          "iccid": "ICCID",
+          "imei": "IMEI",
+          "activeDate": "Active Date",
+          "contractTerm": "Contract Term",
+          "monthlyPrice": "Monthly Price",
+          "saihakkoFee": "SAIHAKKO Fee",
+          "cancelFee": "Cancel Fee",
+          "contractCancelationTerm": "Contract Cancelation Term",
+          "smartpitCode": "Smartpit Code",
+          "notice": "Notice"
+        }
+      },
+      "todayInputed": {
+        "title": "SIMs Inputted Today"
+      }
+    },
+    "simStatus": {
+      "stats": {
+        "total": "Total",
+        "inStock": "In Stock",
+        "notActivated": "Not Activated",
+        "active": "Active",
+        "reissue": "Reissue",
+        "cancelled": "Cancelled",
+        "unlocked": "Unlocked",
+        "cut": "Cut",
+        "returned": "Returned"
+      },
+      "tabs": {
+        "all": "All",
+        "inStock": "In Stock",
+        "notActivated": "Not Activated",
+        "active": "Active",
+        "reissue": "Reissue",
+        "cancelled": "Cancelled",
+        "unlocked": "Unlocked",
+        "cut": "Cut",
+        "returned": "Returned"
+      }
+    }
+  }
+}

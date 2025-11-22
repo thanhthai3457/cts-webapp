@@ -1,0 +1,384 @@
+{
+  "menu": {
+    "sale": "SALE",
+    "support": "SUPPORT",
+    "teamJapan": "TEAM NHẬT",
+    "warehouse": "KHO HÀNG",
+    "accounting": "KẾ TOÁN",
+    "collection": "THU CƯỚC",
+    "assistant": "ASSISTANT"
+  },
+  "profile": {
+    "account": "Tài khoản",
+    "language": "Ngôn ngữ",
+    "logout": "Đăng xuất",
+    "languageOptions": {
+      "vi": "Tiếng Việt",
+      "en": "Tiếng Anh",
+      "jp": "Tiếng Nhật"
+    }
+  },
+  "supportSale": {
+    "summary": {
+      "heading": "Đơn hàng chưa xử lý từ Sale ({{count}})",
+      "alert": "Có {{count}} đơn hàng đang chờ xử lý",
+      "loading": "Đang tải dữ liệu đơn hàng..."
+    },
+    "actions": {
+      "refresh": "Làm mới",
+      "loading": "Đang tải...",
+      "retry": "Thử lại",
+      "expand": "Xem chi tiết",
+      "collapse": "Thu gọn",
+      "edit": "Chỉnh sửa",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "uploadBill": "Tải bill",
+      "uploadZairyu": "Tải Zairyu",
+      "uploadBillCts": "Tải bill CTS VN",
+      "removeFile": "Xóa tệp"
+    },
+    "common": {
+      "relatedOrders": "Các đơn liên quan",
+      "title": "Thông tin chung",
+      "billTitle": "Bill (tối đa 5)",
+      "billHelper": "Hỗ trợ tối đa 5 tệp",
+      "noFiles": "Không có tệp đính kèm",
+      "placeholder": "Không có dữ liệu",
+      "noDrafts": "Không có đơn hàng nào cần xử lý",
+      "selectDraft": "Vui lòng chọn một nhóm đơn để xem thông tin chung.",
+      "selectOrder": "Vui lòng chọn mã đơn để xem chi tiết."
+    },
+    "detail": {
+      "title": "Chi tiết đơn hàng",
+      "code": "Mã đơn",
+      "loading": "Đang tải thông tin chi tiết đơn hàng..."
+    },
+    "fields": {
+      "address": "Địa chỉ",
+      "phoneNumber": "Số điện thoại",
+      "receiveDate": "Ngày nhận",
+      "deliveryTime": "Thời gian nhận hàng",
+      "initial": "INITIAL",
+      "customerContactInformation": "Thông tin liên hệ khách hàng",
+      "pageOrWhatsApp": "Page hoặc WhatsApp",
+      "ctsVn": "CTS VN",
+      "sale": "Sale / Người lên đơn *",
+      "affiliateNumber": "Mã affiliate",
+      "cost": "Giá vốn",
+      "startCollectFee": "Ngày bắt đầu thu tiền",
+      "registrationType": "Loại đăng ký",
+      "registrationTypeOther": "Loại đăng ký khác",
+      "productType": "Loại sản phẩm *",
+      "customerName": "Tên khách hàng *",
+      "postalCode": "Mã bưu chính (MBD) *",
+      "productPackage": "Gói đăng ký *",
+      "simDcmPlan": "Gói data SIM DCM *",
+      "callOption": "Call Option / Tuỳ chọn gói / かけ放題",
+      "activeDate": "Ngày kích hoạt *",
+      "simExpiryDate": "Hạn sử dụng SIM *",
+      "simExpiryDescription": "Sim mua tháng 7/2025 > 25/7 đóng cước tháng 8 thì chọn 07/2025",
+      "deliveryMethod": "Cách gửi hàng *",
+      "codPayment": "Số tiền COD",
+      "zairyu": "Zairyu Cards (tối đa 5 tệp)",
+      "zairyuHelper": "Hỗ trợ tối đa 5 tệp",
+      "note": "Ghi chú",
+      "expiredSimPhone": "SDT SIM hết hạn",
+      "totalStartPayment": "Tổng thu đầu vào",
+      "monthlyFee": "Cước tháng",
+      "hasInitial": "INITIAL",
+      "debtAmount": "Số tiền còn thiếu",
+      "billCtsTitle": "Bill (CTS VN) - tối đa 5 tệp",
+      "billCtsHelper": "Hỗ trợ tối đa 5 tệp",
+      "smartpitCode": "Mã Smartpit",
+      "dealingChannel": "Kênh chốt đơn",
+      "my050": "My 050 / Nạp My 050",
+      "my050Other": "Nhập thông tin My 050 khác",
+      "returnOldProduct": "Trả sản phẩm cũ",
+      "returnOldProductOther": "Nhập sản phẩm khác",
+      "promotionCode": "Mã khuyến mãi *",
+      "promotionCodeOther": "Nhập mã khuyến mãi khác"
+    },
+    "options": {
+      "selectPlaceholder": "Chọn",
+      "empty": "Chưa có dữ liệu",
+      "initial": {
+        "have": "Có INITIAL",
+        "none": "Không INITIAL"
+      },
+      "registrationType": {
+        "new": "Đăng ký mới",
+        "renew": "Gia hạn",
+        "replaceExpiredSim": "Đổi SIM hết hạn",
+        "changePlan": "Đổi gói đăng ký",
+        "replaceFaultySim": "Đổi SIM lỗi",
+        "mnp3300": "MNP 3300¥",
+        "restoreNumber": "Khôi phục số",
+        "other": "Mục khác"
+      },
+      "productType": {
+        "monthly": "Theo tháng",
+        "outright": "Bán đứt",
+        "esim": "eSIM"
+      },
+      "my050": {
+        "topup": "Có - Nạp 1100",
+        "other": "Mục khác"
+      },
+      "returnProduct": {
+        "sim": "SIM",
+        "wifi": "WiFi",
+        "other": "Mục khác"
+      },
+      "promotionCode": {
+        "ctsF789": "CTS 6Y-F789",
+        "ctsF8910": "CTS 6Y-F8910",
+        "ctsF1011": "CTS 6Y-F1011",
+        "none": "Không",
+        "other": "Mục khác"
+      },
+      "dealingChannel": {
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp",
+        "phone": "Điện thoại",
+        "tiktok": "Tiktok",
+        "direct": "Đến trực tiếp"
+      }
+    },
+    "messages": {
+      "detailLoaded": "Tải chi tiết đơn hàng thành công.",
+      "commonSaved": "Đã lưu thông tin chung.",
+      "orderSaved": "Đã lưu thông tin đơn hàng."
+    },
+    "errors": {
+      "fetchOrders": "Không thể tải danh sách đơn hàng. Vui lòng thử lại.",
+      "salesFetch": "Không thể tải danh sách Sale. Vui lòng thử lại.",
+      "loadDetail": "Không thể tải thông tin chi tiết đơn hàng. Vui lòng thử lại."
+    }
+  },
+  "sim": {
+    "returning": {
+      "title": "Báo trả SIM",
+      "formTitle": "Thông tin khách trả SIM",
+      "listTitle": "Danh sách yêu cầu đã gửi",
+      "fields": {
+        "orderCode": "Mã đơn hàng",
+        "orderCodePlaceholder": "VD: CTS0001",
+        "customerName": "Tên khách hàng",
+        "customerNamePlaceholder": "Tên người trả SIM",
+        "customerPhoneNumber": "Số điện thoại",
+        "customerPhoneNumberPlaceholder": "Ví dụ: 0901234567",
+        "customerPhoneNumberHelper": "Nhập SĐT để tiện xử lý yêu cầu",
+        "reason": "Lý do trả SIM",
+        "reasonPlaceholder": "Chọn lý do",
+        "notice": "Ghi chú",
+        "noticePlaceholder": "Thông tin thêm cho bộ phận Support..."
+      },
+      "reasons": {
+        "notUse": "Không sử dụng nữa",
+        "faulty": "SIM lỗi",
+        "changePlan": "Đổi gói khác",
+        "customerRequest": "Khách yêu cầu"
+      },
+      "buttons": {
+        "submit": "📤 Báo trả SIM"
+      },
+      "summary": {
+        "pendingCount": "📋 Số yêu cầu chờ xác nhận: {{count}}",
+        "totalCount": "Tổng yêu cầu: {{count}}"
+      },
+      "messages": {
+        "noRequests": "Chưa có yêu cầu nào",
+        "demoData": "Dữ liệu demo - API sẽ bổ sung sau"
+      },
+      "validation": {
+        "orderCodeRequired": "Vui lòng nhập mã đơn hàng",
+        "customerNameRequired": "Vui lòng nhập tên khách hàng",
+        "customerPhoneNumberRequired": "Vui lòng nhập số điện thoại khách hàng"
+      }
+    },
+    "processing": {
+      "title": "Xử lý SIM",
+      "formTitle": "Gửi Yêu Cầu Xử Lý SIM",
+      "listTitle": "Danh sách yêu cầu đã gửi",
+      "fields": {
+        "simQuery": "Số SIM / ICCID / IMEI",
+        "simQueryPlaceholder": "Nhập số điện thoại, ICCID hoặc IMEI",
+        "action": "Chọn tác vụ",
+        "actionHelper": "Hãy chọn 1 tác vụ cần xử lý",
+        "customerName": "Tên khách hàng",
+        "customerPhoneNumber": "Số điện thoại",
+        "notice": "Ghi chú",
+        "noticePlaceholder": "Ghi chú thêm về yêu cầu xử lý..."
+      },
+      "actions": {
+        "cut": "Cắt SIM",
+        "unlock": "Mở SIM",
+        "reissue": "Làm mới SIM",
+        "cancel": "Hủy SIM"
+      },
+      "buttons": {
+        "search": "Tìm SIM",
+        "submit": "🚀 Gửi Lệnh"
+      },
+      "summary": {
+        "pendingCount": "📄 Số yêu cầu chờ xử lý: {{count}}"
+      },
+      "messages": {
+        "noRequests": "Chưa có yêu cầu nào",
+        "demoData": "Dữ liệu demo - sẽ thay bằng API sau",
+        "loadError": "Không thể tải số liệu đang chờ xử lý."
+      }
+    },
+    "table": {
+      "headers": {
+        "orderCode": "Mã đơn",
+        "customerName": "Khách hàng",
+        "phoneNumber": "Số điện thoại",
+        "reason": "Lý do",
+        "notice": "Ghi chú",
+        "simIccid": "SIM / ICCID",
+        "action": "Tác vụ",
+        "actions": "Action"
+      },
+      "actions": {
+        "approve": "Duyệt",
+        "reject": "Huỷ",
+        "refresh": "Làm mới"
+      },
+      "empty": "---"
+    }
+  },
+  "assistant": {
+    "title": "Assistant - Tra cứu đơn hàng",
+    "search": {
+      "placeholder": "Nhập mã đơn hàng cần tra cứu.",
+      "button": "Tra cứu",
+      "loading": "Đang tra cứu...",
+      "success": "Tra cứu đơn hàng thành công.",
+      "error": "Không thể tra cứu đơn hàng. Vui lòng thử lại.",
+      "validation": "Vui lòng nhập mã đơn hàng."
+    },
+    "fields": {
+      "workflowStep": "Trạng thái xử lý",
+      "trackingNumber": "Mã vận đơn"
+    },
+    "orderSummary": {
+      "title": "Thông tin đơn hàng",
+      "customer": "Khách hàng",
+      "status": "Trạng thái",
+      "package": "Gói đăng ký",
+      "promotion": "Khuyến mãi",
+      "simPhone": "SĐT SIM",
+      "tracking": "Mã vận đơn",
+      "updatedAt": "Cập nhật lần cuối"
+    },
+    "timeline": {
+      "title": "Lịch sử chỉnh sửa",
+      "empty": "Chưa có bản ghi lịch sử.",
+      "initLabel": "Khởi tạo",
+      "creator": "Người tạo: {{name}}",
+      "actor": "Người chỉnh sửa: {{name}}",
+      "timestamp": "Mốc thời gian: {{value}}",
+      "fieldCreated": "Khởi tạo [{{field}}] với giá trị [{{value}}]",
+      "fieldUpdated": "Chỉnh sửa [{{field}}] từ [{{from}}] sang [{{to}}]",
+      "createdAction": "Khởi tạo",
+      "withValue": "với giá trị",
+      "updatedAction": "Chỉnh sửa",
+      "from": "từ",
+      "to": "sang",
+      "emptyValue": "---",
+      "unknownActor": "Không xác định",
+      "unknownTime": "Chưa rõ thời gian"
+    }
+  },
+  "warehouse": {
+    "tabs": {
+      "simInput": "Nhập SIM",
+      "simStatus": "Check tình trạng SIM",
+      "simReturn": "SIM bị trả"
+    },
+    "simInput": {
+      "title": "Nhập SIM vào kho",
+      "manualInput": "Nhập thủ công",
+      "excelInput": "Nhập từ Excel/CSV",
+      "buttons": {
+        "addSim": "Thêm SIM",
+        "addSimList": "Thêm danh sách SIM"
+      },
+      "fields": {
+        "importDate": "Ngày nhập hàng",
+        "vendor": "Nhà cung cấp",
+        "networkVendor": "Nhà mạng",
+        "productType": "Loại sản phẩm",
+        "option": "Option",
+        "phoneNumber": "SĐT",
+        "iccid": "ICCID",
+        "imei": "IMEI",
+        "activeDate": "Ngày kích hoạt",
+        "contractTerm": "Hạn hợp đồng",
+        "monthlyPrice": "Giá cước tháng",
+        "saihakkoFee": "Phí SAIHAKKO",
+        "cancelFee": "Phí huỷ",
+        "contractCancelationTerm": "Hạn báo huỷ HĐ",
+        "smartpitCode": "Mã Smartpit",
+        "notice": "Lưu ý khác"
+      },
+      "excel": {
+        "downloadTemplate": "Tải file mẫu",
+        "uploadZone": "Chọn file Excel/CSV",
+        "supportedFormats": "Hỗ trợ: .xlsx, .xls, .csv",
+        "formatDescription": "Format CSV: NGÀY NHẬP HÀNG, NCC, NHÀ MẠNG, LOẠI SẢN PHẨM, OPTION, SĐT, ICCID, IMEI, Ngày kích hoạt, HHĐ, Giá cước tháng, PHÍ SAIHAKKO, PHÍ HUỶ, Hạn báo huỷ HD, Lưu ý khác",
+        "validationSuccess": "Tệp hợp lệ! Hiển thị dữ liệu...",
+        "validationError": "Lỗi: {{error}}",
+        "headers": {
+          "importDate": "Ngày nhập hàng",
+          "vendor": "Nhà cung cấp",
+          "networkVendor": "Nhà mạng",
+          "productType": "Loại sản phẩm",
+          "option": "Option",
+          "phoneNumber": "SĐT",
+          "iccid": "ICCID",
+          "imei": "IMEI",
+          "activeDate": "Ngày kích hoạt",
+          "contractTerm": "Hạn hợp đồng",
+          "monthlyPrice": "Giá cước tháng",
+          "saihakkoFee": "Phí SAIHAKKO",
+          "cancelFee": "Phí huỷ",
+          "contractCancelationTerm": "Hạn báo huỷ HĐ",
+          "smartpitCode": "Mã Smartpit",
+          "notice": "Lưu ý khác"
+        }
+      },
+      "todayInputed": {
+        "title": "SIM được nhập hôm nay"
+      }
+    },
+    "simStatus": {
+      "stats": {
+        "total": "Tổng",
+        "inStock": "Tồn kho",
+        "notActivated": "Chưa kích hoạt",
+        "active": "Hoạt động",
+        "reissue": "Làm lại sim",
+        "cancelled": "Huỷ SIM",
+        "unlocked": "Mở SIM",
+        "cut": "Cắt SIM",
+        "returned": "SIM bị trả"
+      },
+      "tabs": {
+        "all": "Tất cả",
+        "inStock": "Tồn kho",
+        "notActivated": "Chưa kích hoạt",
+        "active": "Hoạt động",
+        "reissue": "Làm lại sim",
+        "cancelled": "Huỷ SIM",
+        "unlocked": "Mở SIM",
+        "cut": "Cắt SIM",
+        "returned": "SIM bị trả"
+      }
+    }
+  }
+}
