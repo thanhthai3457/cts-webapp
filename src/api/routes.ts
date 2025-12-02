@@ -37,11 +37,18 @@ export const ApiRoutes = {
     approveJapanHandle: 'requests/handle/japan/approve',
     cancelRequest: 'requests/cancel',
   },
+  billing: {
+    getCollectFees: 'billing/collect-fees',
+    getOwnBillingOrders: 'billing/your-own-billing-order',
+    postOrderBilling: 'billing/order-billing',
+    markCollectFailed: 'billing/order/collect-failed',
+  },
   sim: {
-    createSims: 'sim',
-    getSims: 'sim',
-    getCount: 'sim/count',
-    getTodayInputed: 'sim/today-inputed-sim',
+    createSims: 'sims',
+    getSims: 'sims',
+    getCount: 'sims/count',
+    getTodayInputed: 'sims/today-inputed-sim',
+    search: 'sims/search',
   },
 } as const
 

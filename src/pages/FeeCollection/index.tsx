@@ -1,125 +1,163 @@
-import { DollarSign, CreditCard, CheckCircle, AlertCircle } from 'lucide-react'
+import { useMemo, useState } from "react";
+import {
+  Box,
+  Paper,
+  Tabs,
+  Tab,
+  Stack,
+  Typography,
+  Divider,
+  Chip,
+} from "@mui/material";
+import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
+import { useCollectFeesQuery } from "@/api/billing/queries";
+import FeeCollectionListTab from "./components/FeeCollectionListTab";
+import FeeCollectionFailedTab from "./components/FeeCollectionFailedTab";
+import SmartpitIdTab from "./components/smartpit_id";
+import SmartpitCodeTab from "./components/smartpitCode";
+import CallFeeTab from "./components/callFee";
+
+const monthOptions = [3, 6, 9, 12];
+const DEFAULT_LIMIT = 10;
+
+const buildMonthLabels = (count: number) => {
+  const monthsBefore = Math.floor((count - 1) / 2);
+  // const monthsAfter = count - monthsBefore - 1;
+  const current = dayjs();
+  const start = current.subtract(monthsBefore, "month");
+
+  return Array.from({ length: count }, (_, index) =>
+    start.add(index, "month").format("MM-YYYY")
+  );
+};
 
 const FeeCollection = () => {
+  const { t } = useTranslation();
+  const [activeTab, setActiveTab] = useState<
+    "list" | "failed" | "smartpitId" | "smartpitCode" | "callFee"
+  >("list");
+  const [monthRange, setMonthRange] = useState<number>(6);
+  const [page, setPage] = useState<number>(1);
+
+  const { data, isLoading, isFetching, isError, refetch } = useCollectFeesQuery({
+    page,
+    limit: DEFAULT_LIMIT,
+    month: monthRange,
+  });
+
+  const orders = data?.data ?? [];
+  const pagination = data?.pagination ?? {
+    page: 1,
+    limit: DEFAULT_LIMIT,
+    total: 0,
+    totalPages: 0,
+  };
+
+  const monthLabels = useMemo(
+    () => buildMonthLabels(monthRange),
+    [monthRange]
+  );
+
+  const handleMonthChange = (value: number) => {
+    setMonthRange(value);
+    setPage(1);
+  };
+
   return (
-    <main className="container mx-auto px-4 py-8">
-      <div className="bg-white rounded-lg shadow p-6">
-        <div className="flex items-center space-x-3 mb-6">
-          <DollarSign className="text-blue-600" size={32} />
-          <h1 className="text-3xl font-bold text-gray-800">COLLECTION</h1>
-        </div>
+    <Box
+      sx={{
+        px: { xs: 2, md: 4 },
+        py: { xs: 2 },
+        bgcolor: "#f5f5f7",
+        minHeight: "100%",
+      }}
+    >
+      <Stack spacing={2.5}>
+        <Paper elevation={0} sx={{ borderRadius: 2 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            sx={{ p: { xs: 2, md: 3 }, pb: 1.5 }}
+          >
+            <Stack spacing={0.5}>
+              <Typography variant="h5" fontWeight={700}>
+                {t("feeCollection.title")}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {t("feeCollection.subtitle")}
+              </Typography>
+            </Stack>
+            <Chip
+              label={t("feeCollection.monthLabel", { value: monthRange })}
+              color="primary"
+              variant="outlined"
+              sx={{ fontWeight: 600 }}
+            />
+          </Stack>
+          <Divider />
+          <Tabs
+            value={activeTab}
+            onChange={(_, value) => setActiveTab(value)}
+            sx={{
+              px: { xs: 2, md: 3 },
+              "& .MuiTab-root": {
+                textTransform: "none",
+                fontWeight: 600,
+                minHeight: 48,
+              },
+            }}
+          >
+            <Tab label={t("feeCollection.tabs.list")} value="list" />
+            <Tab label={t("feeCollection.tabs.failed")} value="failed" />
+            <Tab label="SMARTPIT ID" value="smartpitId" />
+            <Tab label="SMARTPIT CODE" value="smartpitCode" />
+            <Tab label="CALL FEE" value="callFee" />
+          </Tabs>
+          <Divider />
+          {activeTab === "list" && (
+            <Box sx={{ p: { xs: 2, md: 3 } }}>
+              <FeeCollectionListTab
+                monthRange={monthRange}
+                monthLabels={monthLabels}
+                monthOptions={monthOptions}
+                onMonthChange={handleMonthChange}
+                orders={orders}
+                pagination={pagination}
+                page={page}
+                onPageChange={setPage}
+                onRefresh={() => refetch()}
+                isError={isError}
+                isLoading={isLoading}
+                isFetching={isFetching}
+              />
+            </Box>
+          )}
+          {activeTab === "failed" && (
+            <FeeCollectionFailedTab
+              text={t("feeCollection.tabs.failedPlaceholder")}
+            />
+          )}
+          {activeTab === "smartpitId" && (
+            <Box sx={{ p: { xs: 2, md: 3 } }}>
+              <SmartpitIdTab />
+            </Box>
+          )}
+          {activeTab === "smartpitCode" && (
+            <Box sx={{ p: { xs: 2, md: 3 } }}>
+              <SmartpitCodeTab />
+            </Box>
+          )}
+          {activeTab === "callFee" && (
+            <Box sx={{ p: { xs: 2, md: 3 } }}>
+              <CallFeeTab />
+            </Box>
+          )}
+        </Paper>
+      </Stack>
+    </Box>
+  );
+};
 
-        <p className="text-gray-600 mb-8">
-          Payment Collection - Thu cước hàng tháng
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-green-50 p-6 rounded-lg border border-green-200">
-            <div className="flex items-center justify-between mb-4">
-              <CheckCircle className="text-green-600" size={24} />
-              <span className="text-2xl font-bold text-green-800">145</span>
-            </div>
-            <h3 className="text-sm font-medium text-green-800">Collected</h3>
-          </div>
-
-          <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
-            <div className="flex items-center justify-between mb-4">
-              <AlertCircle className="text-yellow-600" size={24} />
-              <span className="text-2xl font-bold text-yellow-800">23</span>
-            </div>
-            <h3 className="text-sm font-medium text-yellow-800">Pending</h3>
-          </div>
-
-          <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
-            <div className="flex items-center justify-between mb-4">
-              <CreditCard className="text-blue-600" size={24} />
-              <span className="text-2xl font-bold text-blue-800">$45K</span>
-            </div>
-            <h3 className="text-sm font-medium text-blue-800">
-              Total Collected
-            </h3>
-          </div>
-
-          <div className="bg-red-50 p-6 rounded-lg border border-red-200">
-            <div className="flex items-center justify-between mb-4">
-              <DollarSign className="text-red-600" size={24} />
-              <span className="text-2xl font-bold text-red-800">$8K</span>
-            </div>
-            <h3 className="text-sm font-medium text-red-800">Outstanding</h3>
-          </div>
-        </div>
-
-        <div className="mt-8">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">
-            Collection Status
-          </h2>
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Customer
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Order ID
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Amount
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Due Date
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                <tr>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    Nguyễn Văn A
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    #CTS01
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
-                    ¥3,500
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    2025-11-05
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
-                      Paid
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    Trần Thị B
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    #CTS02
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
-                    ¥2,800
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    2025-11-03
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
-                      Pending
-                    </span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </main>
-  )
-}
-
-export default FeeCollection
+export default FeeCollection;

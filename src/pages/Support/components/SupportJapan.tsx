@@ -1,5 +1,14 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
-import { Paper, Stack, TextField, Typography, Button } from "@mui/material";
+import { useEffect, useMemo, useState, useCallback, useRef } from "react";
+import {
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+  Button,
+  Autocomplete,
+  Chip,
+  Box,
+} from "@mui/material";
 import { type GridColDef } from "@mui/x-data-grid";
 import MuiDataGrid from "@/components/MuiDataGrid";
 import {
@@ -12,6 +21,10 @@ import { Notification } from "@/components/feedback/Notification";
 import { isApiError } from "@/api/core/errors";
 import { DATA_PRODUCT } from "@/store/feDatabase";
 import { useTranslation } from "react-i18next";
+import { searchSims } from "@/api/sim";
+import type { SIM } from "@/types/sim";
+import { SIM_STATUS } from "@/types/sim";
+import { SIM_STATUS_LABEL_MAPPING } from "@/components/SimStatusChip";
 
 type SupportJapanRow = JapanTeamOrder & { __rowId: string };
 
@@ -38,6 +51,11 @@ export const SupportJapan = () => {
   );
 
   const [simValues, setSimValues] = useState<Record<string, string>>({});
+  const [simSelectedIds, setSimSelectedIds] = useState<Record<string, string>>({});
+  const [simOptions, setSimOptions] = useState<Record<string, SIM[]>>({});
+  const searchTimersRef = useRef<
+    Record<string, ReturnType<typeof setTimeout> | undefined>
+  >({});
   const [notification, setNotification] = useState({
     open: false,
     message: "",
@@ -46,10 +64,15 @@ export const SupportJapan = () => {
 
   useEffect(() => {
     const nextValues: Record<string, string> = {};
+    const nextIds: Record<string, string> = {};
     rows.forEach((order) => {
       nextValues[order.__rowId] = order.simPhoneNumber ?? "";
+      if (order.simId) {
+        nextIds[order.__rowId] = order.simId;
+      }
     });
     setSimValues(nextValues);
+    setSimSelectedIds(nextIds);
   }, [rows]);
 
   const handleCloseNotification = () =>
@@ -62,6 +85,25 @@ export const SupportJapan = () => {
     });
     return map;
   }, []);
+
+  const fetchSimOptions = useCallback(
+    async (searchValue: string, rowId: string) => {
+      if (!searchValue.trim()) {
+        setSimOptions((prev) => ({ ...prev, [rowId]: [] }));
+        return;
+      }
+      try {
+        const sims = await searchSims({
+          searchType: "SIM",
+          searchValue: searchValue.trim(),
+        });
+        setSimOptions((prev) => ({ ...prev, [rowId]: sims }));
+      } catch (error) {
+        console.error("Failed to search sims", error);
+      }
+    },
+    []
+  );
 
   const simMutation = useMutation({
     mutationFn: updateJapanSimPhoneNumber,
@@ -88,8 +130,8 @@ export const SupportJapan = () => {
   const handleComplete = useCallback(
     (row: SupportJapanRow) => {
       if (!row._id) return;
-      const nextValue = (simValues[row.__rowId] ?? "").trim();
-      if (!nextValue) {
+      const selectedSimId = simSelectedIds[row.__rowId];
+      if (!selectedSimId) {
         setNotification({
           open: true,
           severity: "error",
@@ -100,11 +142,11 @@ export const SupportJapan = () => {
         return;
       }
       simMutation.mutate({
-        _id: row._id,
-        simPhoneNumber: nextValue,
+        orderId: row._id,
+        simId: selectedSimId,
       });
     },
-    [simValues, simMutation, t]
+    [simSelectedIds, simMutation, t]
   );
 
   const columns = useMemo<GridColDef<SupportJapanRow>[]>(
@@ -118,43 +160,162 @@ export const SupportJapan = () => {
         minWidth: 180,
         sortable: false,
         filterable: false,
-        renderCell: ({ row }) => (
-          <TextField
-            variant="standard"
-            size="small"
-            fullWidth
-            InputProps={{
-              disableUnderline: true,
-              sx: {
+        renderCell: (params) => {
+          const { formattedValue, row } = params;
+          if (formattedValue) return formattedValue;
+          return (
+            <Autocomplete
+              options={simOptions[row.__rowId] ?? []}
+              getOptionLabel={(option) =>
+                typeof option === "string"
+                  ? option
+                  : option.phoneNumber || option.iccid || ""
+              }
+              value={null}
+              inputValue={simValues[row.__rowId] ?? ""}
+              sx={{
                 height: "100%",
-                "& .MuiInputBase-input": {
-                  textAlign: "center",
-                  padding: 0,
+              }}
+              filterOptions={(x) => x}
+              onInputChange={(_event, newInputValue, reason) => {
+                if (reason === "input") {
+                  setSimValues((prev) => ({
+                    ...prev,
+                    [row.__rowId]: newInputValue,
+                  }));
+                  setSimSelectedIds((prev) => {
+                    const next = { ...prev };
+                    delete next[row.__rowId];
+                    return next;
+                  });
+                  if (searchTimersRef.current[row.__rowId]) {
+                    clearTimeout(searchTimersRef.current[row.__rowId]);
+                  }
+                  searchTimersRef.current[row.__rowId] = setTimeout(() => {
+                    fetchSimOptions(newInputValue, row.__rowId);
+                  }, 300);
+                }
+              }}
+              slotProps={{
+                popper: {
+                  sx: {
+                    opacity: 1,
+                    minWidth: "max-content",
+                    "& .MuiAutocomplete-listbox": {
+                      maxHeight: 300,
+                      overflowY: "auto",
+                      "&::-webkit-scrollbar": { width: 0 },
+                      "&::-webkit-scrollbar-track": { bgcolor: "transparent" },
+                      "&::-webkit-scrollbar-thumb": { bgcolor: "transparent" },
+                    },
+                  },
                 },
-              },
-            }}
-            sx={{
-              height: "100%",
-              margin: 0,
-              "& .MuiInput-root": {
-                margin: 0,
-                "&:before, &:after": {
-                  display: "none",
-                },
-              },
-            }}
-            value={simValues[row.__rowId] ?? ""}
-            onChange={(event) =>
-              setSimValues((prev) => ({
-                ...prev,
-                [row.__rowId]: event.target.value,
-              }))
-            }
-            disabled={
-              simMutation.isPending && simMutation.variables?._id === row._id
-            }
-          />
-        ),
+              }}
+              onChange={(_event, newValue) => {
+                const nextValue =
+                  typeof newValue === "string"
+                    ? newValue
+                    : newValue?.phoneNumber || newValue?.iccid || "";
+                setSimValues((prev) => ({
+                  ...prev,
+                  [row.__rowId]: nextValue,
+                }));
+                const nextId =
+                  typeof newValue === "string" ? "" : newValue?._id || "";
+                setSimSelectedIds((prev) => ({
+                  ...prev,
+                  [row.__rowId]: nextId,
+                }));
+              }}
+              renderOption={(optionProps, option) => {
+                const status = (option as SIM).status as SIM_STATUS | undefined;
+                const mapping = status
+                  ? SIM_STATUS_LABEL_MAPPING[
+                      status as keyof typeof SIM_STATUS_LABEL_MAPPING
+                    ]
+                  : undefined;
+                const chipLabel =
+                  (mapping &&
+                    t(mapping.labelKey, {
+                      defaultValue: status ?? "...",
+                    })) ||
+                  status ||
+                  "...";
+
+                return (
+                  <li
+                    {...optionProps}
+                    key={(option as SIM)._id}
+                  >
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      alignItems="center"
+                      sx={{ width: "100%", py: 0.5 }}
+                    >
+                      <Box sx={{ flex: 1 }}>
+                        <Typography variant="body2">
+                          SIM: {(option as SIM).phoneNumber}
+                        </Typography>
+                        <Typography variant="body2">
+                          ICCID: {(option as SIM).iccid}
+                        </Typography>
+                        <Typography variant="body2">
+                          IMEI: {(option as SIM).imei}
+                        </Typography>
+                      </Box>
+                      <Chip
+                        label={chipLabel}
+                        size="small"
+                        sx={{
+                          opacity: 1,
+                          bgcolor: mapping?.color,
+                          color: mapping?.textColor ?? "#fff",
+                          fontWeight: 600,
+                        }}
+                      />
+                    </Stack>
+                  </li>
+                );
+              }}
+              renderInput={(inputParams) => (
+                <TextField
+                  {...inputParams}
+                  variant="standard"
+                  size="small"
+                  fullWidth
+                  value={simValues[row.__rowId]}
+                  slotProps={{
+                    input: {
+                      ...inputParams.InputProps,
+                      disableUnderline: true,
+                      sx: {
+                        height: "100%",
+                        "& .MuiInputBase-input": {
+                          textAlign: "center",
+                          padding: 0,
+                        },
+                      },
+                    },
+                  }}
+                  sx={{
+                    height: "100%",
+                    margin: 0,
+                    "& .MuiInput-root": {
+                      margin: 0,
+                      "&:before, &:after": {
+                        display: "none",
+                      },
+                    },
+                  }}
+                />
+              )}
+              disabled={
+                simMutation.isPending && simMutation.variables?.orderId === row._id
+              }
+            />
+          );
+        },
       },
       {
         field: "trackingNumber",
@@ -181,6 +342,20 @@ export const SupportJapan = () => {
         }),
         flex: 1,
         minWidth: 150,
+        valueFormatter: (value) => value || "---",
+      },
+      {
+        field: "iccid",
+        headerName: t("supportJapan.columns.iccid", { defaultValue: "ICCID" }),
+        flex: 1,
+        minWidth: 180,
+        valueFormatter: (value) => value || "---",
+      },
+      {
+        field: "imei",
+        headerName: t("supportJapan.columns.imei", { defaultValue: "IMEI" }),
+        flex: 1,
+        minWidth: 180,
         valueFormatter: (value) => value || "---",
       },
       {
@@ -240,7 +415,7 @@ export const SupportJapan = () => {
               color="primary"
               onClick={() => handleComplete(row)}
               disabled={
-                simMutation.isPending && simMutation.variables?._id === row._id
+                simMutation.isPending && simMutation.variables?.orderId === row._id
               }
               sx={{
                 width: 100,

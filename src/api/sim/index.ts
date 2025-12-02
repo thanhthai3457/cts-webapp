@@ -1,6 +1,7 @@
 import { SIMData, GetSIMsParams, GetSIMsResponse, SIMStats } from "@/types/sim";
 import { httpClient } from "../core/httpClient";
 import { ApiRoutes } from "../routes";
+import type { SIM } from "@/types/sim";
 
 type CreateSimsPayload = {
   message: string;
@@ -48,6 +49,19 @@ export const getTodayInputedSims = async (params: {
 }): Promise<GetSIMsResponse> => {
   const { data } = await httpClient.get<GetSIMsResponse>(
     ApiRoutes.sim.getTodayInputed,
+    { params }
+  );
+  return data;
+};
+
+type SearchSimsResponse = SIM[]
+
+export const searchSims = async (params: {
+  searchType: string;
+  searchValue: string;
+}): Promise<SIM[]> => {
+  const { data } = await httpClient.get<SearchSimsResponse>(
+    ApiRoutes.sim.search,
     { params }
   );
   return data;

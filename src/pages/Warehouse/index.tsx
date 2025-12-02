@@ -4,6 +4,7 @@ import { Box, Paper, Stack, Tab, Tabs } from '@mui/material'
 import SIMInput from './components/SIMInput'
 import SIMDataManagement from './components/SIMDataManagement'
 import SIMReturn from './components/SIMReturn'
+import theme from '@/styles/theme'
 
 type WarehouseTabValue = 'simInput' | 'simStatus' | 'simReturn'
 
@@ -44,10 +45,10 @@ const Warehouse = () => {
                 minHeight: 48,
               },
               '& .Mui-selected': {
-                color: '#7c3aed',
+                color: theme.palette.primary.main,
               },
               '& .MuiTabs-indicator': {
-                backgroundColor: '#7c3aed',
+                backgroundColor: theme.palette.primary.main,
               },
             }}
           >

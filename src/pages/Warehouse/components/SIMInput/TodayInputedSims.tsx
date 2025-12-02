@@ -50,7 +50,7 @@ const TodayInputedSims: React.FC<TodayInputedSimsProps> = ({ refreshTrigger }) =
       width: 130,
     },
     {
-      field: 'ICCID',
+      field: 'iccid',
       headerName: t('warehouse.simInput.fields.iccid'),
       width: 180,
     },

@@ -40,7 +40,7 @@ const HandInput: React.FC<HandInputProps> = ({ onSuccess }) => {
     option: '',
     status: SIM_STATUS.IN_STOCK,
     phoneNumber: '',
-    ICCID: '',
+    iccid: '',
     imei: '',
     activeDate: '',
     contractTerm: '',
@@ -79,8 +79,6 @@ const HandInput: React.FC<HandInputProps> = ({ onSuccess }) => {
         status: formData.status,
       }
 
-      console.log('SIM Data to submit:', dataToSubmit)
-
       // Call API
       const result = await createSims([dataToSubmit])
 
@@ -99,7 +97,7 @@ const HandInput: React.FC<HandInputProps> = ({ onSuccess }) => {
         option: '',
         status: SIM_STATUS.IN_STOCK,
         phoneNumber: '',
-        ICCID: '',
+        iccid: '',
         imei: '',
         activeDate: '',
         contractTerm: '',
@@ -235,8 +233,8 @@ const HandInput: React.FC<HandInputProps> = ({ onSuccess }) => {
             <TextField
               fullWidth
               label={t('warehouse.simInput.fields.iccid')}
-              value={formData.ICCID}
-              onChange={handleChange('ICCID')}
+              value={formData.iccid}
+              onChange={handleChange('iccid')}
               size="small"
             />
           </Grid>

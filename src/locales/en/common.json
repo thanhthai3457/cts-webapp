@@ -294,6 +294,56 @@
       "unknownTime": "Unknown time"
     }
   },
+  "feeCollection": {
+    "title": "Fee collection",
+    "subtitle": "Collection list with a rolling billing timeline.",
+    "tabs": {
+      "list": "Collection list",
+      "failed": "Failed collections",
+      "failedPlaceholder": "Failed collection records will appear here."
+    },
+    "filters": {
+      "monthRange": "Months to display"
+    },
+    "actions": {
+      "refresh": "Refresh"
+    },
+    "helper": "The current month stays at the middle of the selected range.",
+    "columns": {
+      "orderCode": "Order code",
+      "saleName": "Sales",
+      "customerName": "Customer name",
+      "productPackage": "Package",
+      "simPlan": "SIM data DCM",
+      "callOption": "Option",
+      "orderNote": "Order note",
+      "sim": "SIM",
+      "iccid": "ICCID",
+      "imei": "IMEI",
+      "smartpit": "Smartpit Code",
+      "collected": "Collected",
+      "needCollect": "Need to collect",
+      "debt": "Debt"
+    },
+    "empty": "No data available",
+    "error": "Unable to load collection list. Please try again.",
+    "monthLabel": "Range of {{value}} months",
+    "import": {
+      "title": "Import from Excel",
+      "description": "Upload sheet \"Data\" (or the first sheet) with columns: {{columns}}.",
+      "selectFile": "Choose file",
+      "supportedFormats": "Supported: .xlsx, .xls, .csv",
+      "downloadTemplate": "Download template",
+      "previewTitle": "Imported data",
+      "empty": "No data imported yet. Please upload a file.",
+      "errors": {
+        "sheetNotFound": "No worksheet found in the file.",
+        "emptyFile": "The sheet has no data.",
+        "missingColumns": "Missing required columns: {{columns}}",
+        "parse": "Unable to read file: {{error}}"
+      }
+    }
+  },
   "warehouse": {
     "tabs": {
       "simInput": "SIM Input",
@@ -378,6 +428,18 @@
         "unlocked": "Unlocked",
         "cut": "Cut",
         "returned": "Returned"
+      },
+      "filters": {
+        "instruction": "Tick to search exact match, untick for partial match.",
+        "exact": "Exact match",
+        "fuzzy": "Partial match",
+        "from": "From",
+        "to": "To",
+        "filterButton": "Filter",
+        "reset": "Reset",
+        "allNetworks": "All networks",
+        "collapse": "Hide filters",
+        "expand": "Show filters"
       }
     }
   }

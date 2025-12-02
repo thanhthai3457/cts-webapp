@@ -294,6 +294,56 @@
       "unknownTime": "不明な時間"
     }
   },
+  "feeCollection": {
+    "title": "集金",
+    "subtitle": "月別の集金リストとタイムライン。",
+    "tabs": {
+      "list": "集金リスト",
+      "failed": "集金失敗リスト",
+      "failedPlaceholder": "集金失敗の一覧は後ほど表示されます。"
+    },
+    "filters": {
+      "monthRange": "表示する月数"
+    },
+    "actions": {
+      "refresh": "更新"
+    },
+    "helper": "現在の月は選択した期間の中央に表示されます。",
+    "columns": {
+      "orderCode": "注文コード",
+      "saleName": "担当者",
+      "customerName": "顧客名",
+      "productPackage": "登録プラン",
+      "simPlan": "SIMデータDCM",
+      "callOption": "Option",
+      "orderNote": "注文メモ",
+      "sim": "SIM",
+      "iccid": "ICCID",
+      "imei": "IMEI",
+      "smartpit": "Smartpitコード",
+      "collected": "入金",
+      "needCollect": "請求",
+      "debt": "不足"
+    },
+    "empty": "データがありません",
+    "error": "集金リストを読み込めませんでした。もう一度お試しください。",
+    "monthLabel": "{{value}}か月の範囲",
+    "import": {
+      "title": "Excel取込",
+      "description": "シート「Data」（または先頭のシート）に次の列を用意してください: {{columns}}。",
+      "selectFile": "ファイルを選択",
+      "supportedFormats": "対応形式: .xlsx, .xls, .csv",
+      "downloadTemplate": "テンプレートをダウンロード",
+      "previewTitle": "取り込みデータ",
+      "empty": "まだデータがありません。ファイルをアップロードしてください。",
+      "errors": {
+        "sheetNotFound": "ファイル内にシートが見つかりません。",
+        "emptyFile": "このシートにはデータがありません。",
+        "missingColumns": "必要な列が不足しています: {{columns}}",
+        "parse": "ファイルを読み取れません: {{error}}"
+      }
+    }
+  },
   "warehouse": {
     "tabs": {
       "simInput": "SIM入庫",
@@ -378,6 +428,18 @@
         "unlocked": "ロック解除",
         "cut": "カット済",
         "returned": "返却済"
+      },
+      "filters": {
+        "instruction": "完全一致で検索する場合はチェック、あいまい検索はチェックを外してください。",
+        "exact": "完全一致検索",
+        "fuzzy": "あいまい検索",
+        "from": "開始日",
+        "to": "終了日",
+        "filterButton": "フィルター",
+        "reset": "リセット",
+        "allNetworks": "全ての通信会社",
+        "collapse": "絞り込みを隠す",
+        "expand": "絞り込みを表示"
       }
     }
   }

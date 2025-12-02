@@ -6,7 +6,7 @@ export interface SIMData {
   option: string
   status: SIMStatus | string
   phoneNumber: string
-  ICCID: string
+  iccid: string
   imei: string
   activeDate: string
   contractTerm: string
@@ -32,7 +32,7 @@ export interface SIMFormData {
   option: string
   status: SIMStatus | string
   phoneNumber: string
-  ICCID: string
+  iccid: string
   imei: string
   activeDate: string
   contractTerm: string
@@ -77,7 +77,31 @@ export interface SIMStats {
   RETURNED: number
 }
 
-export interface GetSIMsParams {
+export type SimFilterMatchType = 'equal' | 'like'
+
+export interface ISimFilters {
+  activeStartDate: string
+  activeEndDate: string
+  contractStartDate: string
+  contractEndDate: string
+  phoneNumber: string
+  phoneNumberType: SimFilterMatchType
+  iccid: string
+  iccidType: SimFilterMatchType
+  imei: string
+  imeiType: SimFilterMatchType
+  smartpitCode: string
+  smartpitCodeType: SimFilterMatchType
+  vendor: string
+  vendorType: SimFilterMatchType
+  productType: string
+  productTypeType: SimFilterMatchType
+  option: string
+  optionType: SimFilterMatchType
+  networkVendor: string
+}
+
+export interface GetSIMsParams extends Partial<ISimFilters> {
   status?: SIMStatus
   page?: number
   limit?: number

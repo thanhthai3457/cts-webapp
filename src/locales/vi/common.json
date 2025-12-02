@@ -294,6 +294,56 @@
       "unknownTime": "Chưa rõ thời gian"
     }
   },
+  "feeCollection": {
+    "title": "Thu cước",
+    "subtitle": "Danh sách thu cước theo dải tháng hiển thị.",
+    "tabs": {
+      "list": "Danh sách thu cước",
+      "failed": "Danh sách thu cước không thành công",
+      "failedPlaceholder": "Danh sách thu cước không thành công sẽ hiển thị tại đây."
+    },
+    "filters": {
+      "monthRange": "Số tháng cần xem"
+    },
+    "actions": {
+      "refresh": "Làm mới"
+    },
+    "helper": "Tháng hiện tại nằm ở giữa dải thời gian đã chọn.",
+    "columns": {
+      "orderCode": "Mã đơn",
+      "saleName": "Người lên đơn",
+      "customerName": "Tên khách",
+      "productPackage": "Gói đăng ký",
+      "simPlan": "Gói data SIM DCM",
+      "callOption": "Option",
+      "orderNote": "Ghi chú đơn hàng",
+      "sim": "SIM",
+      "iccid": "ICCID",
+      "imei": "IMEI",
+      "smartpit": "Smartpit Code",
+      "collected": "Đã thu",
+      "needCollect": "Cần thu",
+      "debt": "Còn thiếu"
+    },
+    "empty": "Không có dữ liệu",
+    "error": "Không thể tải danh sách thu cước. Vui lòng thử lại.",
+    "monthLabel": "Dải {{value}} tháng",
+    "import": {
+      "title": "Nhập từ Excel",
+      "description": "Tải lên sheet \"Data\" (hoặc sheet đầu tiên) với các cột: {{columns}}.",
+      "selectFile": "Chọn file",
+      "supportedFormats": "Hỗ trợ: .xlsx, .xls, .csv",
+      "downloadTemplate": "Tải file mẫu",
+      "previewTitle": "Dữ liệu đã nhập",
+      "empty": "Chưa có dữ liệu, vui lòng tải file lên.",
+      "errors": {
+        "sheetNotFound": "Không tìm thấy sheet nào trong file.",
+        "emptyFile": "Sheet không có dữ liệu.",
+        "missingColumns": "Thiếu các cột bắt buộc: {{columns}}",
+        "parse": "Không thể đọc file: {{error}}"
+      }
+    }
+  },
   "warehouse": {
     "tabs": {
       "simInput": "Nhập SIM",
@@ -378,6 +428,18 @@
         "unlocked": "Mở SIM",
         "cut": "Cắt SIM",
         "returned": "SIM bị trả"
+      },
+      "filters": {
+        "instruction": "Tick chọn nếu muốn tìm chính xác, untick nếu muốn tìm gần đúng",
+        "exact": "Tìm chính xác",
+        "fuzzy": "Tìm gần đúng",
+        "from": "Từ ngày",
+        "to": "Đến ngày",
+        "filterButton": "Lọc",
+        "reset": "Đặt lại",
+        "allNetworks": "Tất cả nhà mạng",
+        "collapse": "Thu gọn",
+        "expand": "Mở bộ lọc"
       }
     }
   }

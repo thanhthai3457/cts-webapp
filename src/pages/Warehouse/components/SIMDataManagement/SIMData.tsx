@@ -6,6 +6,7 @@ import { SIM, SIMStatus } from '@/types/sim'
 import { getSims } from '@/api/sim'
 import MuiDataGrid from '@/components/MuiDataGrid'
 import { generateSimStatus } from '@/components/SimStatusChip'
+import { useSimFiltersStore } from '@/store/useSimFiltersStore'
 
 interface SIMDataProps {
   status?: SIMStatus
@@ -17,21 +18,42 @@ const SIMData: React.FC<SIMDataProps> = ({ status }) => {
   const [loading, setLoading] = useState(false)
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
-    pageSize: 20,
+    pageSize: 10,
   })
   const [rowCount, setRowCount] = useState(0)
+  const { simFilters, filtersVersion } = useSimFiltersStore()
 
   useEffect(() => {
     fetchSims()
-  }, [status, paginationModel.page, paginationModel.pageSize])
+  }, [status, paginationModel.page, paginationModel.pageSize, filtersVersion])
+
+  useEffect(() => {
+    if (filtersVersion === 0) return
+    setPaginationModel((prev) => ({ ...prev, page: 0 }))
+  }, [filtersVersion])
 
   const fetchSims = async () => {
     try {
       setLoading(true)
+      const filterParams = Object.entries(simFilters).reduce<Record<string, unknown>>((acc, [key, value]) => {
+        if (value === undefined || value === null || value === '') return acc
+        const isTypeField = key.endsWith('Type')
+        if (isTypeField && value === 'equal') return acc
+
+        if (isTypeField) {
+          const targetField = key.replace('Type', '')
+          const targetValue = (simFilters as unknown as Record<string, unknown>)[targetField]
+          if (!targetValue) return acc
+        }
+
+        acc[key] = value
+        return acc
+      }, {})
       const result = await getSims({
         status,
         page: paginationModel.page + 1, // API uses 1-based indexing
         limit: paginationModel.pageSize,
+        ...filterParams,
       })
       setSims(result.data)
       setRowCount(result.pagination.total)
@@ -51,7 +73,7 @@ const SIMData: React.FC<SIMDataProps> = ({ status }) => {
       width: 130,
     },
     {
-      field: 'ICCID',
+      field: 'iccid',
       headerName: t('warehouse.simInput.fields.iccid'),
       width: 180,
     },

@@ -9,11 +9,12 @@ import {
   XCircle,
   Unlock,
   Scissors,
-  RotateCcw
 } from 'lucide-react'
 import { SIMStats, SIM_STATUS, SIMStatus } from '@/types/sim'
 import { getSimCount } from '@/api/sim'
 import SIMData from './SIMData'
+import theme from '@/styles/theme'
+import SimFilters from './SimFilters'
 
 interface StatCardProps {
   title: string
@@ -32,13 +33,14 @@ const StatCard: React.FC<StatCardProps> = ({ title, count, icon, color, bgColor 
         borderRadius: 2,
         border: '1px solid #e5e7eb',
         transition: 'all 0.2s',
+        height: '100%',
         '&:hover': {
           transform: 'translateY(-2px)',
           boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
         },
       }}
     >
-      <Stack direction="row" spacing={2} alignItems="center">
+      <Stack direction="row" spacing={2} alignItems="flex-start">
         <Box
           sx={{
             p: 1.5,
@@ -143,13 +145,13 @@ const SIMDataManagement: React.FC = () => {
       color: '#6b7280',
       bgColor: '#f3f4f6',
     },
-    {
-      title: t('warehouse.simStatus.stats.returned'),
-      count: stats?.RETURNED || 0,
-      icon: <RotateCcw />,
-      color: '#ec4899',
-      bgColor: '#fce7f3',
-    },
+    // {
+    //   title: t('warehouse.simStatus.stats.returned'),
+    //   count: stats?.RETURNED || 0,
+    //   icon: <RotateCcw />,
+    //   color: '#ec4899',
+    //   bgColor: '#fce7f3',
+    // },
   ]
 
   const tabs = [
@@ -161,7 +163,7 @@ const SIMDataManagement: React.FC = () => {
     { label: t('warehouse.simStatus.tabs.cancelled'), value: SIM_STATUS.CANCELLED, count: stats?.CANCELLED || 0 },
     { label: t('warehouse.simStatus.tabs.unlocked'), value: SIM_STATUS.UNLOCKED, count: stats?.UNLOCKED || 0 },
     { label: t('warehouse.simStatus.tabs.cut'), value: SIM_STATUS.CUT, count: stats?.CUT || 0 },
-    { label: t('warehouse.simStatus.tabs.returned'), value: SIM_STATUS.RETURNED, count: stats?.RETURNED || 0 },
+    // { label: t('warehouse.simStatus.tabs.returned'), value: SIM_STATUS.RETURNED, count: stats?.RETURNED || 0 },
   ]
 
   return (
@@ -216,10 +218,10 @@ const SIMDataManagement: React.FC = () => {
                 minHeight: 48,
               },
               '& .Mui-selected': {
-                color: '#7c3aed',
+                color: theme.palette.primary.main,
               },
               '& .MuiTabs-indicator': {
-                backgroundColor: '#7c3aed',
+                backgroundColor: theme.palette.primary.main,
               },
             }}
           >
@@ -232,7 +234,7 @@ const SIMDataManagement: React.FC = () => {
                     color="primary"
                     sx={{
                       '& .MuiBadge-badge': {
-                        bgcolor: activeTab === tab.value ? '#7c3aed' : '#9ca3af',
+                        bgcolor: activeTab === tab.value ? theme.palette.primary.main : theme.palette.grey[400],
                       },
                     }}
                   >
@@ -244,6 +246,8 @@ const SIMDataManagement: React.FC = () => {
             ))}
           </Tabs>
         </Paper>
+
+        <SimFilters />
 
         {/* Data Table */}
         <SIMData status={activeTab === 'ALL' ? undefined : activeTab} />

@@ -22,15 +22,15 @@ import { useLanguageStore } from "../store/useLanguageStore";
 import { isApiError } from "../api/core/errors";
 import { RequestCreator } from "@/types/request";
 
-export type ActionType = 'CUT' | 'UNLOCK' | 'REISSUE' | 'CANCEL' | ''
+export type ActionType = "CUT" | "UNLOCKED" | "REISSUE" | "CANCELLED" | "";
 
 // Keep for backward compatibility (used in other components)
 export const ACTION_OPTIONS: { value: ActionType; label: string }[] = [
-  { value: 'CUT', label: 'Cắt SIM' },
-  { value: 'UNLOCK', label: 'Mở SIM' },
-  { value: 'REISSUE', label: 'Làm mới SIM' },
-  { value: 'CANCEL', label: 'Hủy SIM' },
-]
+  { value: "CUT", label: "Cắt SIM" },
+  { value: "UNLOCKED", label: "Mở SIM" },
+  { value: "REISSUE", label: "Làm mới SIM" },
+  { value: "CANCELLED", label: "Hủy SIM" },
+];
 
 export type SimProcessingFormValues = {
   sim: string
@@ -53,9 +53,9 @@ const SimProcessing = ({
 
   const actionOptions: { value: ActionType; label: string }[] = [
     { value: "CUT", label: t("sim.processing.actions.cut") },
-    { value: "UNLOCK", label: t("sim.processing.actions.unlock") },
+    { value: "UNLOCKED", label: t("sim.processing.actions.unlock") },
     { value: "REISSUE", label: t("sim.processing.actions.reissue") },
-    { value: "CANCEL", label: t("sim.processing.actions.cancel") },
+    { value: "CANCELLED", label: t("sim.processing.actions.cancel") },
   ];
 
   const {
@@ -84,6 +84,7 @@ const SimProcessing = ({
     message: string;
     severity: "success" | "error" | "info";
   }>({ open: false, message: "", severity: "info" });
+  const [simId, setSimId] = useState<string>("");
   const language = useLanguageStore((state) => state.language);
 
   const handleCloseNotification = () =>
@@ -91,13 +92,19 @@ const SimProcessing = ({
 
   const onSubmit = async (values: SimProcessingFormValues) => {
     const trimmedSim = values.sim.trim();
-    if (!trimmedSim || !values.action || !customerName || !customerPhoneNumber) {
+    if (
+      !trimmedSim ||
+      !values.action ||
+      !customerName ||
+      !customerPhoneNumber ||
+      !simId
+    ) {
       return;
     }
 
     try {
       await createHandleRequest({
-        simNumber: trimmedSim,
+        simId,
         action: values.action,
         notice: values.notice.trim(),
         customerName,
@@ -108,6 +115,7 @@ const SimProcessing = ({
       reset();
       setCustomerName("");
       setCustomerPhoneNumber("");
+      setSimId("");
       onSuccess?.();
     } catch (error) {
       console.error("Error creating handle request:", error);
@@ -130,12 +138,18 @@ const SimProcessing = ({
         const order = results[0];
         setCustomerName(order.customerName);
         setCustomerPhoneNumber(order.customerPhoneNumber);
+        if (order._id) {
+          setSimId(order._id);
+        } else {
+          setSimId("");
+        }
         if (order.simPhoneNumber) {
           setValue("sim", order.simPhoneNumber, { shouldDirty: true });
         }
       } else {
         setCustomerName("");
         setCustomerPhoneNumber("");
+        setSimId("");
       }
     } catch (error) {
       console.error("Error searching SIM:", error);
@@ -164,6 +178,7 @@ const SimProcessing = ({
     !actionValue ||
     !customerName ||
     !customerPhoneNumber ||
+    !simId ||
     isSubmitting ||
     externalSubmitting;
 

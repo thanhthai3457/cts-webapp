@@ -24,6 +24,7 @@ import {
   REGISTRATION_TYPE_OPTIONS,
 } from "@/store/feDatabase";
 import { useLanguageStore } from "../../store/useLanguageStore";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 type AssistantAuditChange = {
   from: unknown;
@@ -36,7 +37,12 @@ type AssistantAudit = {
   createdAt?: number;
   payload?: {
     changes?: Record<string, AssistantAuditChange>;
+    from?: Record<string, unknown>;
+    to?: Record<string, unknown>;
+    amount?: number;
   };
+  action?: string;
+  description?: string;
 };
 
 type AssistantOrder = {
@@ -343,36 +349,108 @@ const Assistant = () => {
     [audits]
   );
 
-  const renderChangeDescription = useCallback(
-    (field: string, change: AssistantAuditChange, isInitial: boolean) => {
-      const label = (fieldLabelMap as Record<string, string>)[field] ?? field;
-      const toValue = formatValue(field, change.to);
-      if (isInitial) {
-        return (
-          <>
-            {t("assistant.timeline.createdAction")} [
-            <FieldTag>{label}</FieldTag>
-            ] {t("assistant.timeline.withValue")} [
-            <ValueTag variant="new">{toValue}</ValueTag>
-            ]
-          </>
-        );
+  type TimelineItem = {
+    field: string;
+    label: string;
+    from?: unknown;
+    to?: unknown;
+    isBilling?: boolean;
+  };
+
+  const timelineEntries = useMemo(() => {
+    return sortedAudits.map((audit, index) => {
+      const isInitial = index === 0;
+      const items: TimelineItem[] = [];
+      const payload = audit.payload ?? {};
+
+      if (audit.action === "order-billing-collected" && payload.amount !== undefined) {
+        items.push({
+          field: "billing",
+          label: t("assistant.timeline.billingCollected", { defaultValue: "Thu cước" }),
+          to: formatCurrency(payload.amount),
+          isBilling: true,
+        });
       }
-      const fromValue = formatValue(field, change.from);
-      return (
-        <>
-          {t("assistant.timeline.updatedAction")} [
-          <FieldTag>{label}</FieldTag>
-          ] {t("assistant.timeline.from")} [
-          <ValueTag variant="old">{fromValue}</ValueTag>
-          ] {t("assistant.timeline.to")} [
-          <ValueTag variant="new">{toValue}</ValueTag>
-          ]
-        </>
-      );
-    },
-    [fieldLabelMap, formatValue, t]
-  );
+
+      const from = payload.from ?? null;
+      const to = payload.to ?? null;
+      if (from || to) {
+        const keys = Array.from(new Set([...Object.keys(from || {}), ...Object.keys(to || {})]));
+        keys.forEach((key) => {
+          items.push({
+            field: key,
+            label: (fieldLabelMap as Record<string, string>)[key] ?? key,
+            from: (from as Record<string, unknown> | null)?.[key],
+            to: (to as Record<string, unknown> | null)?.[key],
+          });
+        });
+      }
+
+      if (payload.changes) {
+        Object.entries(payload.changes).forEach(([field, change]) => {
+          const fromValue = (change as AssistantAuditChange).from;
+          const toValue = (change as AssistantAuditChange).to ?? (change as any);
+          items.push({
+            field,
+            label: (fieldLabelMap as Record<string, string>)[field] ?? field,
+            from: fromValue,
+            to: toValue,
+          });
+        });
+      }
+
+      if (isInitial && items.length === 0) {
+        const initFields = ["workflowStep", "status", "productPackageId", "simPhoneNumber", "trackingNumber"];
+        initFields.forEach((field) => {
+          const value = (payload as any)?.[field];
+          if (value !== undefined) {
+            items.push({
+              field,
+              label: (fieldLabelMap as Record<string, string>)[field] ?? field,
+              to: value,
+            });
+          }
+        });
+      }
+
+      return {
+        audit,
+        isInitial,
+        items,
+      };
+    });
+  }, [fieldLabelMap, sortedAudits, t]);
+
+  // const renderChangeDescription = useCallback(
+  //   (field: string, change: AssistantAuditChange, isInitial: boolean) => {
+  //     const label = (fieldLabelMap as Record<string, string>)[field] ?? field;
+  //     const toValue = formatValue(field, change.to);
+  //     if (isInitial) {
+  //       return (
+  //         <>
+  //           {t("assistant.timeline.createdAction")} [
+  //           <FieldTag>{label}</FieldTag>
+  //           ] {t("assistant.timeline.withValue")} [
+  //           <ValueTag variant="new">{toValue}</ValueTag>
+  //           ]
+  //         </>
+  //       );
+  //     }
+  //     const fromValue = formatValue(field, change.from);
+  //     return (
+  //       <>
+  //         {t("assistant.timeline.updatedAction")} [
+  //         <FieldTag>{label}</FieldTag>
+  //         ] {t("assistant.timeline.from")} [
+  //         <ValueTag variant="old">{fromValue}</ValueTag>
+  //         ] {t("assistant.timeline.to")} [
+  //         <ValueTag variant="new">{toValue}</ValueTag>
+  //         ]
+  //       </>
+  //     );
+  //   },
+  //   [fieldLabelMap, formatValue, t]
+  // );
 
   return (
     <Box
@@ -501,18 +579,14 @@ const Assistant = () => {
           <Typography variant="h6" fontWeight={600} mb={2}>
             {t("assistant.timeline.title")}
           </Typography>
-          {sortedAudits.length === 0 ? (
+          {timelineEntries.length === 0 ? (
             <Typography color="text.secondary">
               {t("assistant.timeline.empty")}
             </Typography>
           ) : (
             <Stack spacing={3}>
-              {sortedAudits.map((audit, index) => {
-                const changes = audit.payload?.changes;
-                const entries = changes ? Object.entries(changes) : [];
-                if (!entries.length) return null;
-                const isInitial = index === 0;
-
+              {timelineEntries.map(({ audit, items, isInitial }, index) => {
+                if (!items.length) return null;
                 return (
                   <Stack
                     direction="row"
@@ -582,15 +656,42 @@ const Assistant = () => {
                         )}
                         <Divider sx={{ my: 1.5 }} />
                         <Stack spacing={0.5}>
-                          {entries.map(([field, change]) => (
-                            <Typography key={field} variant="body2">
-                              {renderChangeDescription(
-                                field,
-                                change,
-                                isInitial
-                              )}
-                            </Typography>
-                          ))}
+                          {items.map((item) => {
+                            const from = item.from !== undefined ? formatValue(item.field, item.from) : null;
+                            const to = item.to !== undefined ? formatValue(item.field, item.to) : null;
+
+                            if (item.isBilling) {
+                              return (
+                                <Typography key={item.field} variant="body2">
+                                  <FieldTag>{item.label}</FieldTag>{" "}
+                                  <ValueTag variant="new">{to}</ValueTag>
+                                </Typography>
+                              );
+                            }
+
+                            if (from !== null && to !== null) {
+                              return (
+                                <Typography key={item.field} variant="body2">
+                                  <FieldTag>{item.label}</FieldTag>{" "}
+                                  {t("assistant.timeline.from")}{" "}
+                                  <ValueTag variant="old">{from}</ValueTag>{" "}
+                                  {t("assistant.timeline.to")}{" "}
+                                  <ValueTag variant="new">{to}</ValueTag>
+                                </Typography>
+                              );
+                            }
+
+                            if (to !== null) {
+                              return (
+                                <Typography key={item.field} variant="body2">
+                                  <FieldTag>{item.label}</FieldTag>{" "}
+                                  <ValueTag variant="new">{to}</ValueTag>
+                                </Typography>
+                              );
+                            }
+
+                            return null;
+                          })}
                         </Stack>
                       </Stack>
                     </Paper>

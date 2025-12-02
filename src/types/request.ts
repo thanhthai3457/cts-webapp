@@ -53,7 +53,8 @@ export interface SimHandlingRequest {
   step: STEP
   status: REQUEST_STATUS
   simNumber: string
-  action: 'CUT' | 'UNLOCK' | 'REISSUE' | 'CANCEL'
+  simId?: string
+  action: 'CUT' | 'UNLOCKED' | 'REISSUE' | 'CANCELLED'
   customerName: string
   customerPhoneNumber: string
   notice: string

@@ -158,6 +158,7 @@ export interface JapanTeamOrder {
   affiliateNumber?: string;
   productPackageId?: string;
   simPhoneNumber?: string;
+  simId?: string;
   trackingNumber?: string;
   workflowStep?: string;
   draftOrder?: Record<string, unknown>;
@@ -287,8 +288,8 @@ export const getSupportJapanOrders = async (
 };
 
 export const updateJapanSimPhoneNumber = async (payload: {
-  _id: string | number;
-  simPhoneNumber: string;
+  orderId: string | number;
+  simId: string;
 }) => {
   await httpClient.patch(ApiRoutes.orders.updateJapanSimPhoneNumber, payload);
 };
