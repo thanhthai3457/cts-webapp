@@ -153,6 +153,7 @@ export interface JapanTeamOrder {
   _id: string | number;
   orderCode?: string;
   status?: string;
+  japanStatus?: string;
   customerName?: string;
   phoneNumber?: string;
   affiliateNumber?: string;

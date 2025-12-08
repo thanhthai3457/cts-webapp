@@ -40,6 +40,7 @@ export const ApiRoutes = {
   billing: {
     getCollectFees: 'billing/collect-fees',
     getOwnBillingOrders: 'billing/your-own-billing-order',
+    getCharges: 'billing/charges',
     postOrderBilling: 'billing/order-billing',
     markCollectFailed: 'billing/order/collect-failed',
   },

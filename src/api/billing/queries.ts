@@ -13,6 +13,9 @@ import {
   markCollectFailed,
   type BillingOrdersResult,
   type GetBillingOrdersParams,
+  getBillingCharges,
+  type BillingChargesResult,
+  type GetBillingChargesParams,
   type OrderBillingPayload,
   type MarkCollectFailedPayload,
 } from './index'
@@ -69,6 +72,37 @@ export const useBillingOrdersQuery = <
   useQuery({
     queryKey: billingOrdersQueryKey(params),
     queryFn: () => getBillingOrders(params),
+    refetchOnWindowFocus: false,
+    ...options,
+  })
+
+export const billingChargesQueryKey = (params: GetBillingChargesParams) =>
+  [
+    'billing',
+    'charges',
+    params.rangeOfMonth,
+    params.page ?? 1,
+    params.limit ?? 10,
+  ] as const
+
+export const useBillingChargesQuery = <
+  TData = BillingChargesResult,
+  TError = unknown
+>(
+  params: GetBillingChargesParams,
+  options?: Omit<
+    UseQueryOptions<
+      BillingChargesResult,
+      TError,
+      TData,
+      ReturnType<typeof billingChargesQueryKey>
+    >,
+    'queryKey' | 'queryFn'
+  >
+) =>
+  useQuery({
+    queryKey: billingChargesQueryKey(params),
+    queryFn: () => getBillingCharges(params),
     refetchOnWindowFocus: false,
     ...options,
   })

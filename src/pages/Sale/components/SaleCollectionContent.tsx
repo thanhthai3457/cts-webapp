@@ -25,6 +25,7 @@ import { CALL_OPTION_PLANS, DATA_PRODUCT, DATA_SIM_V2 } from "@/store/feDatabase
 import type { BillingTimelineItem, CollectFeeOrder } from "@/api/billing";
 import {
   useBillingOrdersQuery,
+  useBillingChargesQuery,
   useOrderBillingMutation,
   useCollectFailedMutation,
 } from "@/api/billing/queries";
@@ -59,6 +60,7 @@ const SaleCollectionContent = () => {
   const billingMonthLabel = normalizedBillingDate.format("MM/YYYY");
   const billingDateValue = normalizedBillingDate.valueOf();
   const hasAmount = amountValue !== null && amountInput.trim() !== "";
+  const billingChargesRange = 1;
 
   const productMap = useMemo(() => {
     const map: Record<string, string> = {};
@@ -96,6 +98,16 @@ const SaleCollectionContent = () => {
 
   const { data, isLoading, isFetching, refetch } = useBillingOrdersQuery({
     billingDate: billingDateParam,
+    page,
+    limit: pageSize,
+  });
+
+  const {
+    data: billingChargesData,
+    isLoading: isBillingChargesLoading,
+    isFetching: isBillingChargesFetching,
+  } = useBillingChargesQuery({
+    rangeOfMonth: billingChargesRange,
     page,
     limit: pageSize,
   });
@@ -164,6 +176,12 @@ const SaleCollectionContent = () => {
     setAmountInput("");
     setAmountValue(null);
   }, [billingDateParam]);
+
+  useEffect(() => {
+    if (billingChargesData) {
+      console.log("billing charges response", billingChargesData);
+    }
+  }, [billingChargesData]);
 
   useEffect(() => {
     if (!selectedOrder) return;
@@ -549,6 +567,37 @@ const SaleCollectionContent = () => {
               {t("saleCollection.listTitle", { defaultValue: "Danh sách thu cước" })}
             </Typography>
             <Divider />
+            <Stack spacing={1}>
+              <Typography variant="subtitle2" fontWeight={700}>
+                billings/charges data
+              </Typography>
+              <Box
+                sx={{
+                  bgcolor: theme.palette.grey[100],
+                  borderRadius: 1,
+                  p: 2,
+                  maxHeight: 240,
+                  overflow: "auto",
+                }}
+              >
+                <Typography variant="caption" color="text.secondary" display="block" gutterBottom>
+                  rangeOfMonth: {billingChargesRange} | page:{" "}
+                  {page} | limit: {pageSize}
+                </Typography>
+                <Box
+                  component="pre"
+                  sx={{
+                    m: 0,
+                    whiteSpace: "pre-wrap",
+                    wordBreak: "break-word",
+                  }}
+                >
+                  {isBillingChargesLoading || isBillingChargesFetching
+                    ? "Loading billings/charges..."
+                    : JSON.stringify(billingChargesData ?? {}, null, 2)}
+                </Box>
+              </Box>
+            </Stack>
             <Box sx={{ width: "100%" }}>
               <Table
                 rowKey={(record) => record.id}

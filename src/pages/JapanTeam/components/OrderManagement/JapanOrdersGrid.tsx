@@ -185,7 +185,7 @@ export const JapanOrdersGrid = ({
 
   const columns: GridColDef<JapanOrderRow>[] = [
     {
-      field: "status",
+      field: "japanStatus",
       headerName: t("japanOrder.columns.status", {
         defaultValue: "Trạng thái",
       }),
@@ -194,7 +194,7 @@ export const JapanOrdersGrid = ({
       renderCell: ({ row }) => (
         <Select
           variant="standard"
-          value={row.status ?? "PENDING"}
+          value={row.japanStatus ?? "PENDING"}
           size="small"
           fullWidth
           onChange={(event) => handleStatusChange(row, event.target.value)}
@@ -266,6 +266,12 @@ export const JapanOrdersGrid = ({
             }))
           }
           onBlur={() => handleTrackingBlur(row)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              handleTrackingBlur(row);
+            }
+          }}
           disabled={
             trackingMutation.isPending &&
             trackingMutation.variables?._id === row._id
@@ -319,7 +325,7 @@ export const JapanOrdersGrid = ({
       valueFormatter: (value) => value || "---",
     },
     {
-      field: "phoneNumber",
+      field: "customerPhoneNumber",
       headerName: t("japanOrder.columns.phoneNumber", {
         defaultValue: "SĐT Khách",
       }),
@@ -335,7 +341,7 @@ export const JapanOrdersGrid = ({
       sortable: false,
       filterable: false,
       renderCell: ({ row }) => {
-        if (row.workflowStep === "SUPPORT_REVIEW") {
+        if (row.workflowStep === "NEED_ADD_SIM") {
           return (
             <div>
               {t("japanOrder.actions.sentSupport", {

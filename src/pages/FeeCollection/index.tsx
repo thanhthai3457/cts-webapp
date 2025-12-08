@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
-import { useCollectFeesQuery } from "@/api/billing/queries";
+import { useBillingChargesQuery } from "@/api/billing/queries";
 import FeeCollectionListTab from "./components/FeeCollectionListTab";
 import FeeCollectionFailedTab from "./components/FeeCollectionFailedTab";
 import SmartpitIdTab from "./components/smartpit_id";
@@ -39,14 +39,13 @@ const FeeCollection = () => {
   >("list");
   const [monthRange, setMonthRange] = useState<number>(6);
   const [page, setPage] = useState<number>(1);
-
-  const { data, isLoading, isFetching, isError, refetch } = useCollectFeesQuery({
+  const { data, isLoading, isFetching, isError, refetch } = useBillingChargesQuery({
     page,
     limit: DEFAULT_LIMIT,
-    month: monthRange,
+    rangeOfMonth: monthRange,
   });
 
-  const orders = data?.data ?? [];
+  const customers = data?.data ?? [];
   const pagination = data?.pagination ?? {
     page: 1,
     limit: DEFAULT_LIMIT,
@@ -123,7 +122,6 @@ const FeeCollection = () => {
                 monthLabels={monthLabels}
                 monthOptions={monthOptions}
                 onMonthChange={handleMonthChange}
-                orders={orders}
                 pagination={pagination}
                 page={page}
                 onPageChange={setPage}
@@ -131,6 +129,7 @@ const FeeCollection = () => {
                 isError={isError}
                 isLoading={isLoading}
                 isFetching={isFetching}
+                customers={customers}
               />
             </Box>
           )}

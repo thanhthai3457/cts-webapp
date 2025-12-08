@@ -173,21 +173,21 @@ export const REGISTRATION_PACKAGES = [
 ] as const;
 
 export const DURATION_PACKAGE_OPTIONS = [
-  { value: "Theo tháng", label: "Theo tháng" },
-  { value: "1 tháng", label: "1 tháng" },
-  { value: "2 tháng", label: "2 tháng" },
-  { value: "3 tháng", label: "3 tháng" },
-  { value: "4 tháng", label: "4 tháng" },
-  { value: "5 tháng", label: "5 tháng" },
-  { value: "6 tháng", label: "6 tháng" },
-  { value: "7 tháng", label: "7 tháng" },
-  { value: "8 tháng", label: "8 tháng" },
-  { value: "9 tháng", label: "9 tháng" },
-  { value: "10 tháng", label: "10 tháng" },
-  { value: "11 tháng", label: "11 tháng" },
-  { value: "12 tháng", label: "12 tháng" },
-  { value: "13 tháng", label: "13 tháng" },
-  { value: "custom", label: "..." },
+  // { value: "Theo tháng", label: "Theo tháng" },
+  { value: 1, label: "1 tháng" },
+  { value: 2, label: "2 tháng" },
+  { value: 3, label: "3 tháng" },
+  { value: 4, label: "4 tháng" },
+  { value: 5, label: "5 tháng" },
+  { value: 6, label: "6 tháng" },
+  { value: 7, label: "7 tháng" },
+  { value: 8, label: "8 tháng" },
+  { value: 9, label: "9 tháng" },
+  { value: 10, label: "10 tháng" },
+  { value: 11, label: "11 tháng" },
+  { value: 12, label: "12 tháng" },
+  { value: 13, label: "13 tháng" },
+  { value: -1, label: "..." },
 ] as const;
 
 export const INITIAL_OPTIONS = ["HAVE INITIAL", "NO INITIAL"] as const;

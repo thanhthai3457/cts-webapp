@@ -90,11 +90,14 @@ const SaleCreateOrder: React.FC = () => {
       customerContactInformation: "",
       billImages: [], // giữ placeholder cho BE (optional)
       orderSupporters: "",
-      durationPackage: "",
-      customDurationPackage: "",
+      durationPackage: -1,
+      durationPackageOther: 0,
       notice: "",
       customerType: "",
       initial: "",
+      oldCustomerPhoneNumber: "",
+      pukCode: "",
+      checkGB: "",
     },
   });
   const selectedDurationPackage = watch("durationPackage");
@@ -114,6 +117,17 @@ const SaleCreateOrder: React.FC = () => {
         )
       );
     }
+    if (
+      baseFields.customerKind === "existing" &&
+      !baseFields.oldCustomerPhoneNumber
+    ) {
+      errorList.push(
+        t(
+          "sale.createOrder.errors.existingOldPhone",
+          "Vui lòng nhập số điện thoại cũ khi chọn khách hàng cũ"
+        )
+      );
+    }
 
     return errorList;
   };
@@ -121,8 +135,8 @@ const SaleCreateOrder: React.FC = () => {
   const onSubmit = handleSubmit(async (data) => {
     const formData = new FormData();
     const normalizedDurationPackage =
-      data.durationPackage === "custom"
-        ? (data.customDurationPackage ?? "").trim()
+      data.durationPackage === -1
+        ? (data.durationPackageOther ?? 0)
         : data.durationPackage;
 
     const baseFields: Record<string, string | number | undefined> = {
@@ -141,6 +155,7 @@ const SaleCreateOrder: React.FC = () => {
       address: data.address,
       customerPhoneNumber: data.customerPhoneNumber,
       customerKind: data.customerKind,
+      oldCustomerPhoneNumber: data.oldCustomerPhoneNumber,
       receiveDate: data.receiveDate,
       deliveryTime: data.deliveryTime,
       customerContactInformation: data.customerContactInformation,
@@ -149,6 +164,8 @@ const SaleCreateOrder: React.FC = () => {
       notice: data.notice,
       customerType: data.customerType || customerTypeState,
       initial: data.initial,
+      pukCode: data.pukCode,
+      checkGB: data.checkGB,
     };
 
     const errorList = formValidation(baseFields);
@@ -330,22 +347,22 @@ const SaleCreateOrder: React.FC = () => {
                 </FormControl>
               )}
             />
-            {selectedDurationPackage === "custom" && (
+            {selectedDurationPackage === -1 && (
               <div className="mt-2">
                 <TextField
                   fullWidth
                   size="small"
                   placeholder="Nhập gói thời hạn"
-                  {...register("customDurationPackage", {
+                  {...register("durationPackageOther", {
                     validate: (value) => {
-                      if (selectedDurationPackage !== "custom") return true;
-                      return value?.trim()
+                      if (selectedDurationPackage !== -1) return true;
+                      return String(value)?.trim()
                         ? true
                         : "Vui lòng nhập gói thời hạn";
                     },
                   })}
-                  error={!!errors.customDurationPackage}
-                  helperText={errors.customDurationPackage?.message}
+                  error={!!errors.durationPackageOther}
+                  helperText={errors.durationPackageOther?.message}
                 />
               </div>
             )}
@@ -652,15 +669,38 @@ const SaleCreateOrder: React.FC = () => {
               type="tel"
               placeholder="Nhập số điện thoại"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-              {...register("customerPhoneNumber")}
-            />
-          </div>
+          {...register("customerPhoneNumber")}
+        />
+      </div>
 
-          {/* Loại khách hàng (new/existing) */}
-          <div>
-            <label className="block text-sm font-bold text-gray-700 mb-3">
-              👥 Loại khách hàng (Customer Type){" "}
-              <span className="text-red-600">*</span>
+      {customerTypeState === "existing" && (
+        <div>
+          <label className="block text-sm font-bold text-gray-700 mb-2">
+            Số điện thoại cũ (Old customer phone)
+          </label>
+          <TextField
+            fullWidth
+            size="small"
+            placeholder="Nhập số điện thoại cũ"
+            {...register("oldCustomerPhoneNumber", {
+              validate: (value) => {
+                if (customerTypeState !== "existing") return true;
+                return value?.trim()
+                  ? true
+                  : "Vui lòng nhập số điện thoại cũ của khách hàng";
+              },
+            })}
+            error={!!errors.oldCustomerPhoneNumber}
+            helperText={errors.oldCustomerPhoneNumber?.message}
+          />
+        </div>
+      )}
+
+      {/* Loại khách hàng (new/existing) */}
+      <div>
+        <label className="block text-sm font-bold text-gray-700 mb-3">
+          👥 Loại khách hàng (Customer Type){" "}
+          <span className="text-red-600">*</span>
             </label>
             <div className="flex gap-6">
               <label className="flex items-center gap-2 cursor-pointer">
@@ -859,16 +899,42 @@ const SaleCreateOrder: React.FC = () => {
             </div>
             {errors.initial && (
               <p className="text-sm text-red-600 mt-1">
-                {errors.initial.message}
-              </p>
-            )}
-          </div>
+            {errors.initial.message}
+          </p>
+        )}
+      </div>
 
-          <Tooltip
-            title={
-              !isValid
-                ? t(
-                    "sale.createOrder.validation.fillRequired",
+      {/* PUK Code */}
+      <div>
+        <label className="block text-sm font-bold text-gray-700 mb-2">
+          PUK Code
+        </label>
+        <TextField
+          fullWidth
+          size="small"
+          placeholder="Nhập PUK Code"
+          {...register("pukCode")}
+        />
+      </div>
+
+      {/* Check GB */}
+      <div>
+        <label className="block text-sm font-bold text-gray-700 mb-2">
+          Check GB
+        </label>
+        <TextField
+          fullWidth
+          size="small"
+          placeholder="Nhập thông tin Check GB"
+          {...register("checkGB")}
+        />
+      </div>
+
+      <Tooltip
+        title={
+          !isValid
+            ? t(
+                "sale.createOrder.validation.fillRequired",
                     "Vui lòng nhập hết các trường yêu cầu"
                   )
                 : ""

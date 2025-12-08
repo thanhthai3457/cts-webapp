@@ -131,6 +131,75 @@ type BillingOrdersResponse = {
   };
 };
 
+export interface BillingChargeOrder {
+  _id: string;
+  orderCode: string;
+  trackingNumber?: string;
+  monthlyFee?: number;
+  productType?: string;
+  promotionCode?: string;
+  registrationType?: string;
+  productPackageId?: string;
+  simDcmPlanId?: string;
+  callOptionId?: string;
+  iccid?: string;
+  imei?: string;
+  simPhoneNumber?: string;
+}
+
+export interface BillingChargeDraftOrder {
+  _id: string;
+  createdAt?: string | number;
+  sale?: { name?: string };
+  saleId?: string;
+  affiliateNumber?: string;
+  customerContactInformation?: string;
+  mbd?: string;
+  mdb?: string;
+  smartpitCode?: string;
+  receiveDate?: string | number;
+  notice?: string;
+  orders?: BillingChargeOrder[];
+}
+
+export interface BillingChargeSummary {
+  totalMTrans: number;
+  collected: number;
+  debt: number;
+}
+
+export interface BillingChargeCustomer {
+  customer: {
+    _id: string;
+    customerCode: string;
+    customerName: string;
+    address?: string;
+    phoneNumber?: string;
+  };
+  draftOrders: BillingChargeDraftOrder[];
+  billings: Record<string, BillingChargeSummary>;
+}
+
+export type BillingCharge = BillingChargeCustomer;
+
+export interface GetBillingChargesParams {
+  rangeOfMonth: number;
+  page?: number;
+  limit?: number;
+}
+
+export interface BillingChargesResult {
+  data: BillingCharge[];
+  pagination: CollectFeesPagination;
+}
+
+type BillingChargesResponse = {
+  result?: {
+    data?: BillingCharge[];
+    pagination?: CollectFeesPagination;
+  };
+};
+
 export const getBillingOrders = async (
   params: GetBillingOrdersParams
 ): Promise<BillingOrdersResult> => {
@@ -143,6 +212,34 @@ export const getBillingOrders = async (
   const { data } = await httpClient.get<BillingOrdersResponse>(
     ApiRoutes.billing.getOwnBillingOrders,
     { params: { billingDate, page, limit } }
+  );
+
+  const payload = data?.result ?? {};
+  return {
+    data: payload.data ?? [],
+    pagination: {
+      page: payload.pagination?.page ?? page,
+      limit: payload.pagination?.limit ?? limit,
+      total: payload.pagination?.total ?? 0,
+      totalPages: payload.pagination?.totalPages ?? 0,
+    },
+  };
+};
+
+export const getBillingCharges = async (
+  params: GetBillingChargesParams
+): Promise<BillingChargesResult> => {
+  const {
+    rangeOfMonth,
+    page = DEFAULT_PAGE,
+    limit = DEFAULT_BILLING_LIMIT,
+  } = params;
+
+  const { data } = await httpClient.get<BillingChargesResponse>(
+    ApiRoutes.billing.getCharges,
+    {
+      params: { rangeOfMonth, page, limit },
+    }
   );
 
   const payload = data?.result ?? {};

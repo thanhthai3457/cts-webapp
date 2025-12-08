@@ -20,17 +20,20 @@ export interface CreateOrderDTO {
   address: string;
   addressImage?: any;
   customerPhoneNumber: string;
+  oldCustomerPhoneNumber: string;
   customerKind: string;
   receiveDate: string;
   deliveryTime: string;
   customerContactInformation: string;
   billImages: any;
   orderSupporters: string;
-  durationPackage: string;
-  customDurationPackage?: string;
+  durationPackage: number;
+  durationPackageOther?: number;
   notice: string;
   customerType: string;
   initial: string;
+  pukCode: string;
+  checkGB: string;
 }
 
 export interface Order {
